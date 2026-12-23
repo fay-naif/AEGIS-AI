@@ -1,0 +1,34 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Node / editor / OS
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# User-generated audit reports
+AEGIS_Audit_Report.csv
+
+# Local artifacts / exported notebook reports
+.ipynb_checkpoints/
+AEGIS_Retrieval_Metrics.csv
+AEGIS_Policy_Screening.csv
+.chroma/
+
+# Retain only the supplied synthetic evaluation reports
+!docs/results/offline/AEGIS_Policy_Screening.csv
+!docs/results/offline/AEGIS_Retrieval_Metrics.csv
+.ruff_cache/

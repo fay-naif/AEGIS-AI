@@ -1,0 +1,2429 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AEGIS AI | Compliance Intelligence</title>
+    <style>
+      :root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --panel: #ffffff;
+  --panel2: #f5f7f8;
+  --line: #dce2e7;
+  --text: #182632;
+  --muted: #5c6c7a;
+  --teal: #296b5d;
+  --blue: #416586;
+  --red: #9e363a;
+  --amber: #856519;
+  --nav: #1e2b36;
+  --nav-muted: #a8b8c6;
+  --radius: 7px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px/1.65 "Segoe UI",
+    Tahoma,
+    Arial,
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible,
+tr:focus-visible {
+  outline: 2px solid #5289af;
+  outline-offset: 3px;
+}
+a {
+  color: #245e85;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 650;
+}
+h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+small,
+.muted {
+  color: var(--muted);
+}
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.shell {
+  display: grid;
+  direction: rtl;
+  grid-template-columns: 242px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 30px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  background: var(--nav);
+  border-left: 1px solid #2d3c49;
+}
+.brand {
+  direction: ltr;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #f1f5f8;
+  padding: 0 7px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #edf2f5;
+  border: 1px solid #edf2f5;
+  border-radius: 4px;
+  color: #263849;
+  font:
+    700 26px/1 Georgia,
+    serif;
+}
+.brand b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: 1.3px;
+  line-height: 1;
+}
+.brand small {
+  display: block;
+  font-size: 9px;
+  font-weight: 550;
+  color: var(--nav-muted);
+  letter-spacing: 0.7px;
+  margin-top: 6px;
+}
+.sidebar nav {
+  display: grid;
+  gap: 5px;
+}
+.nav {
+  border: 0;
+  border-right: 3px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #c8d3dc;
+  padding: 12px 13px;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.nav.active {
+  background: #354653;
+  color: #fff;
+  border-right-color: #9abbc6;
+  font-weight: 600;
+}
+.nav:hover {
+  background: #30414e;
+  color: #fff;
+}
+.nav em {
+  font: normal 19px/1 monospace;
+  width: 20px;
+  text-align: center;
+  color: #aac1cf;
+  direction: ltr;
+}
+.side-bottom {
+  margin-top: auto;
+  border-top: 1px solid #43515d;
+  padding: 16px 7px 0;
+  color: #d8e3e9;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.side-bottom .muted {
+  color: var(--nav-muted);
+}
+.side-bottom .divider {
+  background: #43515d;
+}
+.status-dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  margin-left: 7px;
+  background: #82b4a1;
+  border-radius: 50%;
+}
+.main {
+  min-width: 0;
+  padding: 0 30px 28px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 70px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.context {
+  font-size: 12px;
+  color: var(--muted);
+}
+.workspace-label {
+  color: var(--muted);
+  font-size: 12px;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.top-actions,
+.controls,
+.hero-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid #c9d2db;
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px 13px;
+  border-radius: 5px;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.btn:hover {
+  background: #edf2f5;
+  border-color: #98a8b4;
+}
+.btn.primary {
+  background: #293f51;
+  border-color: #293f51;
+  color: white;
+}
+.btn.primary:hover {
+  background: #3b566b;
+}
+.btn.ghost {
+  background: transparent;
+  color: #315c79;
+}
+.pill,
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  border-radius: 3px;
+  padding: 3px 7px;
+  color: #42627b;
+  background: #eaf0f4;
+  white-space: nowrap;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 0 0 19px;
+  margin-bottom: 4px;
+}
+.hero p,
+.page-title p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.hero-actions {
+  justify-content: flex-end;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  min-width: 0;
+}
+.kpi {
+  border-top: 3px solid #9aabba;
+  padding: 15px 17px 13px;
+  min-height: 116px;
+}
+.kpi:nth-child(2) {
+  border-top-color: #b4494d;
+}
+.kpi:nth-child(3) {
+  border-top-color: #397f6d;
+}
+.kpi:nth-child(4) {
+  border-top-color: #b18b3a;
+}
+.kpi small {
+  color: #485966;
+  font-size: 12px;
+  font-weight: 550;
+}
+.kpi .value {
+  display: block;
+  font-size: 33px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-align: right;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.kpi .hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.red {
+  color: var(--red);
+}
+.teal {
+  color: var(--teal);
+}
+.amber {
+  color: var(--amber);
+}
+.blue {
+  color: var(--blue);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.sectionhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ringrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 20px;
+  min-height: 162px;
+}
+.ring {
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ring-inner {
+  width: 110px;
+  height: 110px;
+  background: var(--panel);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.ring-inner strong {
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--text);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  display: grid;
+  gap: 11px;
+  min-width: 145px;
+  font-size: 12px;
+}
+.legend div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-left: 6px;
+}
+.barlist {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #425461;
+}
+.track {
+  display: flex;
+  direction: rtl;
+  background: #e3e9ed;
+  height: 9px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.track span {
+  height: 100%;
+}
+.tablewrap {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: normal;
+  font-size: 12px;
+}
+th {
+  background: #f2f5f7;
+  color: #4c5e6c;
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e2e7eb;
+  vertical-align: middle;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tr:nth-child(even) td {
+  background: #fafbfc;
+}
+.clickrow {
+  cursor: pointer;
+}
+.clickrow:hover td {
+  background: #edf3f5;
+}
+td .btn {
+  font-size: 11px;
+  border-color: transparent;
+  padding: 5px 7px;
+}
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.flag:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+.flag.risk {
+  background: #f8e9e8;
+  color: var(--red);
+}
+.flag.pass {
+  background: #e8f1ed;
+  color: var(--teal);
+}
+.flag.review {
+  background: #f7f0df;
+  color: var(--amber);
+}
+.search,
+select,
+textarea,
+input[type="text"] {
+  width: 100%;
+  border: 1px solid #cbd5dd;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--text);
+  padding: 9px 11px;
+}
+.search {
+  max-width: 230px;
+}
+.controls select {
+  width: auto;
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+}
+.page-title {
+  margin: 0 0 20px;
+}
+textarea {
+  resize: vertical;
+  min-height: 125px;
+  line-height: 1.8;
+}
+.audit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+.stack {
+  display: grid;
+  gap: 13px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-size: 12px;
+  color: #455764;
+  font-weight: 550;
+}
+input[type="file"] {
+  border: 1px dashed #b9c7d1;
+  background: #f7f9fa;
+  border-radius: 5px;
+  padding: 10px;
+  width: 100%;
+  font-size: 12px;
+}
+.ruleline {
+  padding: 12px;
+  background: #f6f8f9;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-top: 5px;
+}
+.ruleline p {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.evidence {
+  border: 1px solid #dce4e8;
+  border-radius: 5px;
+  padding: 14px;
+  background: #fbfcfd;
+  margin-top: 9px;
+}
+.evidence p {
+  font-size: 13px;
+  color: #40535f;
+  margin: 8px 0;
+}
+.evhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.score,
+.source {
+  font-size: 11px;
+}
+.score {
+  color: var(--muted);
+  direction: ltr;
+}
+.notice {
+  border-right: 3px solid #8ca4b5;
+  background: #f2f5f7;
+  color: #4b5c69;
+  padding: 9px 11px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.risknotice {
+  border-right-color: var(--red);
+}
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  direction: ltr;
+  flex-wrap: wrap;
+}
+.flow span {
+  border: 1px solid #d0dae1;
+  background: #f2f5f7;
+  color: #3c5669;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font:
+    11px Arial,
+    sans-serif;
+}
+.flow b {
+  color: #58768c;
+}
+.methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.method-card {
+  background: #f8fafb;
+  border-top: 2px solid #91a5b4;
+}
+.method-card:last-child {
+  border-top-color: #397f6d;
+}
+.metric {
+  font-size: 29px;
+  color: var(--teal);
+  font-weight: 650;
+  direction: ltr;
+  text-align: right;
+}
+.method-label {
+  font:
+    700 15px Arial,
+    sans-serif;
+  direction: ltr;
+  text-align: right;
+}
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.empty {
+  padding: 38px;
+  text-align: center;
+  color: var(--muted);
+}
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 12px 0;
+}
+.llm-result {
+  white-space: pre-wrap;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0;
+}
+.mobile-brand {
+  display: none;
+}
+.mono {
+  font-family: monospace;
+  direction: ltr;
+}
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+  .main {
+    padding-inline: 20px;
+  }
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-actions {
+    justify-content: flex-start;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid2,
+  .audit-layout,
+  .source-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 13px 15px;
+    gap: 11px;
+  }
+  .sidebar nav {
+    display: flex;
+    overflow: auto;
+  }
+  .nav {
+    flex-shrink: 0;
+    border-right: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .nav.active {
+    border-bottom-color: #9abbc6;
+  }
+  .nav em,
+  .side-bottom {
+    display: none;
+  }
+  .mark {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  .brand b {
+    font-size: 19px;
+  }
+  .main {
+    padding: 0 12px 18px;
+  }
+  .top {
+    min-height: 59px;
+    margin-bottom: 19px;
+  }
+  .top .context {
+    display: none;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .kpis {
+    gap: 8px;
+  }
+  .kpi {
+    min-height: 100px;
+  }
+  .kpi .value {
+    font-size: 28px;
+  }
+  .card {
+    padding: 13px;
+  }
+  .ring {
+    width: 114px;
+    height: 114px;
+  }
+  .ring-inner {
+    width: 88px;
+    height: 88px;
+  }
+  .ringrow {
+    gap: 12px;
+  }
+  .legend {
+    min-width: 120px;
+  }
+  .sectionhead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .search {
+    max-width: 100%;
+  }
+  .methods {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions .btn {
+    white-space: normal;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">A</div>
+          <div><b>AEGIS AI</b><small>COMPLIANCE &amp; RISK</small></div>
+        </div>
+        <nav>
+          <button class="nav active" data-page="overview"><em>▦</em> مركز الرقابة</button
+          ><button class="nav" data-page="audit"><em>◎</em> فحص السياسات</button
+          ><button class="nav" data-page="lab"><em>⌕</em> محرك الاسترجاع</button
+          ><button class="nav" data-page="sources"><em>▤</em> المراجع النظامية</button>
+        </nav>
+        <div class="side-bottom">
+          <span class="status-dot"></span>المحرك المحلي جاهز<br /><span id="llmstatus" class="muted"
+            >التوليد اللغوي: غير متصل</span
+          >
+          <div class="divider"></div>
+          <span class="muted">إعداد: في نايف<br />فضاء أجاء · مسار الذكاء الاصطناعي</span>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="top">
+          <div class="context">
+            مساحة عمل الامتثال <span class="muted"> / </span> المملكة العربية السعودية
+          </div>
+          <div class="top-actions">
+            <span class="workspace-label">بيانات افتراضية</span
+            ><button class="btn ghost" id="export">تصدير تقرير CSV</button>
+          </div>
+        </header>
+        <section id="overview" class="page active">
+          <div class="hero">
+            <div>
+              <h1>مركز الرقابة والامتثال</h1>
+              <p>متابعة فحص السياسات الداخلية وتحديد أولويات المراجعة.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn primary" id="newAudit">+ فحص سياسة جديدة</button
+              ><button class="btn" id="expandDataset">إضافة 20 حالة افتراضية</button>
+            </div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+          <div class="grid2">
+            <div class="card">
+              <div class="sectionhead"><h2>حالة السياسات</h2></div>
+              <div id="ring" class="ringrow"></div>
+            </div>
+            <div class="card">
+              <div class="sectionhead"><h2>المخاطر حسب الإدارة</h2></div>
+              <div id="departments" class="barlist"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="sectionhead">
+              <h2>سجل فحص السياسات</h2>
+              <div class="controls">
+                <input
+                  class="search"
+                  id="filter"
+                  type="text"
+                  placeholder="بحث في السياسات"
+                  aria-label="بحث"
+                /><select id="statusFilter" aria-label="تصفية الحالة">
+                  <option value="all">كل الحالات</option>
+                  <option value="risk">تعارض محتمل</option>
+                  <option value="review">يحتاج مراجعة</option>
+                  <option value="pass">لا تعارض في الفحص</option>
+                </select>
+              </div>
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>السياسة</th>
+                    <th>الإدارة</th>
+                    <th>نتيجة الفحص</th>
+                    <th>أولوية المراجعة</th>
+                    <th>المرجع</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="policyRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="audit" class="page">
+          <div class="page-title">
+            <h1>فحص السياسات</h1>
+            <p>أدخل نص سياسة لتشغيل الاسترجاع والتحقق من الشروط المدعومة آليًا.</p>
+          </div>
+          <div class="audit-layout">
+            <div class="card stack">
+              <h2>السياسة الداخلية</h2>
+              <div class="field">
+                <label for="sample">تحميل سياسة للتجربة</label
+                ><select id="sample">
+                  <option value="">سياسة جديدة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="policyTitle">اسم السياسة</label
+                ><input id="policyTitle" type="text" placeholder="مثال: الإجازات السنوية" />
+              </div>
+              <div class="field">
+                <label for="policyDept">الإدارة</label
+                ><select id="policyDept">
+                  <option>الموارد البشرية</option>
+                  <option>المالية</option>
+                  <option>العمليات</option>
+                  <option>تقنية المعلومات</option>
+                  <option>أخرى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="policyFile">رفع مستند داخلي (PDF / TXT)</label
+                ><input type="file" id="policyFile" accept=".pdf,.txt" />
+                <div class="notice" id="uploadStatus">
+                  PDF يحتاج الخادم المحلي؛ TXT يعمل دون خادم. لا تُرسل البيانات الحساسة إلى Groq.
+                </div>
+                <select id="clauseSelect" aria-label="فقرة المستند" hidden></select
+                ><button class="btn" id="scanDocument" hidden>فحص المقاطع وإضافتها للسجل</button>
+              </div>
+              <div class="field">
+                <label for="policyText">نص السياسة</label
+                ><textarea
+                  id="policyText"
+                  placeholder="الإجازة السنوية 14 يوم لجميع الموظفين في أول 5 سنوات."
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="auditMode">طريقة الاسترجاع</label
+                ><select id="auditMode">
+                  <option value="advanced">Advanced RAG retrieval</option>
+                  <option value="hybrid">Hybrid retrieval</option>
+                  <option value="naive">Naive retrieval</option>
+                </select>
+              </div>
+              <div class="controls">
+                <button class="btn primary" id="runAudit">تشغيل الفحص</button
+                ><button class="btn" id="saveAudit" disabled>إضافة للسجل</button>
+              </div>
+              <p class="notice">
+                الفحص المحلي يستخدم قواعد رقمية محدودة. الحالات غير المؤكدة تحول للمراجعة البشرية.
+              </p>
+            </div>
+            <div id="auditOutput" class="stack">
+              <div class="card empty">تظهر المقارنة والأدلة بعد تشغيل الفحص.</div>
+            </div>
+          </div>
+        </section>
+        <section id="lab" class="page">
+          <div class="page-title">
+            <h1>محرك الاسترجاع</h1>
+            <p>ثلاثة مسارات على مجموعة المراجع نفسها؛ قياس حقيقي على أسئلة معلّمة يدويًا.</p>
+          </div>
+          <div class="card" style="margin-bottom: 15px">
+            <div class="sectionhead">
+              <h2>مقارنة تقنيات الاسترجاع</h2>
+              <button class="btn" id="rebench">إعادة الاختبار</button>
+            </div>
+            <div id="benchCards" class="methods"></div>
+            <div class="notice" style="margin-top: 12px">
+              Hit@1 / Hit@3: العثور على المادة المستهدفة في أول نتيجة أو أول ثلاث نتائج. MRR: متوسط
+              مقلوب رتبة المرجع الصحيح. النتائج تقيس الاسترجاع فقط، وليست دقة قانونية أو دقة توليد.
+            </div>
+            <details style="margin-top: 10px">
+              <summary>عرض أسئلة الاختبار والنتائج</summary>
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>السؤال</th>
+                      <th>المادة المتوقعة</th>
+                      <th>Naive</th>
+                      <th>Hybrid</th>
+                      <th>Advanced</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchDetails"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <div class="card stack">
+            <h2>استعلام المراجع</h2>
+            <div class="field">
+              <label for="query">سؤال أو نص سياسة</label
+              ><textarea id="query">كم لازم الشركة تدفع عن الأوفر تايم؟</textarea>
+            </div>
+            <div class="controls">
+              <select id="queryMode" aria-label="الطريقة">
+                <option value="advanced">Advanced</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="naive">Naive</option></select
+              ><select id="topK" aria-label="عدد النتائج">
+                <option value="3">Top 3</option>
+                <option value="5">Top 5</option>
+                <option value="1">Top 1</option></select
+              ><button class="btn primary" id="runQuery">استرجاع الأدلة</button>
+            </div>
+            <div id="queryOutput"></div>
+          </div>
+          <div class="card stack" style="margin-top: 15px">
+            <div class="sectionhead">
+              <h2>المسار العصبي · Neural RAG</h2>
+              <span class="pill ltr">MiniLM + ChromaDB</span>
+            </div>
+            <p class="notice" id="neuralStatus">
+              يتطلب تشغيل الخادم المحلي وتثبيت requirements-rag.txt؛ تحميل النموذج أول مرة يحتاج
+              اتصالاً.
+            </p>
+            <div class="controls">
+              <button class="btn primary" id="runNeural">استرجاع عصبي بالسؤال الحالي</button
+              ><button class="btn" id="runNeuralBench">تقييم الطرق العصبية</button>
+            </div>
+            <div id="neuralOutput"></div>
+          </div>
+        </section>
+        <section id="sources" class="page">
+          <div class="page-title">
+            <h1>المراجع النظامية</h1>
+            <p>
+              مختارات مبنية على صفحات وزارة الموارد البشرية وهيئة الخبراء. آخر تحقق: 23 ديسمبر 2026.
+            </p>
+          </div>
+          <div class="card" style="margin-bottom: 14px">
+            <div class="sectionhead">
+              <h2>فهرس المواد المرجعية</h2>
+              <input
+                class="search"
+                id="sourceFilter"
+                type="text"
+                placeholder="ابحث عن المادة أو الموضوع"
+              />
+            </div>
+            <p class="notice">
+              هذه ملخصات موجزة غير حرفية لـ 21 مادة مختارة، وليست النص النظامي الكامل. يُرجع إلى
+              المصدر الرسمي للتحقق من النص والاستثناءات واللائحة.
+            </p>
+          </div>
+          <div id="sourceList" class="source-list"></div>
+        </section>
+        <footer class="footer">
+          AEGIS AI · نموذج تطبيقي للتدقيق الأولي، لا يصدر حكمًا قانونيًا أو اعتماد امتثال. البيانات
+          الداخلية افتراضية.
+        </footer>
+      </main>
+    </div>
+    <script>
+      const DATA={"docs":[{"id":"53","title":"مدة التجربة","group":"العقود","url":"https://laws.boe.gov.sa/BoeLaws/Laws/SearchDetails/?Id=08381293-6388-48e2-8ad2-a9a700f2aa94","children":["يحدد عقد العمل مدة التجربة صراحة؛ إجماليها لا يتجاوز 180 يوماً.","لكل طرف إنهاء العقد خلال التجربة؛ تراعى تفاصيل اللائحة."],"aliases":["تجربة","تحت الاختبار","probation","اختبار الموظف"],"source":"هيئة الخبراء بمجلس الوزراء"},{"id":"51","title":"توثيق عقد العمل","group":"العقود","url":"https://laws.boe.gov.sa/BoeLaws/Laws/SearchDetails/?Id=08381293-6388-48e2-8ad2-a9a700f2aa94","children":["يحرر العقد بنسختين، لكل طرف نسخة، ويوثق وفق الأحكام ذات الصلة.","يمكن للعامل إثبات العلاقة غير المكتوبة وطلب كتابة العقد."],"aliases":["عقد","نسخة","توثيق","employment contract"],"source":"هيئة الخبراء بمجلس الوزراء"},{"id":"84","title":"مكافأة نهاية الخدمة","group":"المستحقات","url":"https://www.hrsd.gov.sa/علاقات-العمل","children":["عند انتهاء العلاقة: نصف أجر شهر سنوياً لأول خمس سنوات، ثم شهر لكل سنة لاحقة.","الحساب بالأجر الأخير، وتحتسب أجزاء السنة نسبياً."],"aliases":["مكافأة","نهاية الخدمة","مستحقات نهاية","severance","gratuity"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"85","title":"مكافأة الاستقالة","group":"المستحقات","url":"https://www.hrsd.gov.sa/علاقات-العمل","children":["عند الاستقالة: ثلث المكافأة بعد سنتين حتى خمس سنوات.","ثلثان بعد خمس وقبل عشر سنوات؛ كاملة من عشر سنوات."],"aliases":["استقالة","استقال","resignation","ترك العمل"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"88","title":"تصفية المستحقات","group":"المستحقات","url":"https://www.hrsd.gov.sa/علاقات-العمل","children":["تصفى حقوق العامل خلال أسبوع عند إنهاء صاحب العمل؛ خلال أسبوعين عند إنهاء العامل."],"aliases":["تصفية","مخالصة","حقوقه بعد","final settlement","مستحقات"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"90","title":"دورية صرف الأجور","group":"الأجور","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["يدفع راتب العامل الشهري مرةً في الشهر، واليومي أسبوعياً على الأقل.","لأجر القطعة أحكام الدفعات وفق مدة العمل."],"aliases":["راتب","رواتب","أجور","صرف","salary","payroll","wage"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"92","title":"الحسم من الأجر","group":"الأجور","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["الحسم للحقوق الخاصة يستدعي موافقة مكتوبة إلا في حالات نظامية محددة.","استرداد قرض صاحب العمل من الأجر بحد 10%؛ تراعى الاستثناءات."],"aliases":["حسم","خصم","اقتطاع","قرض","deduction","استقطاع"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"93","title":"سقف إجمالي الحسومات","group":"الأجور","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["الأصل أن مجموع الحسومات لا يتجاوز نصف الأجر؛ توجد استثناءات قضائية."],"aliases":["حسومات","خصومات","مجموع الخصم","deductions","نصف الراتب"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"98","title":"ساعات العمل الأساسية","group":"ساعات العمل","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["الحد العادي 8 ساعات فعلية يومياً أو 48 أسبوعياً وفق معيار المنشأة.","للمسلمين في رمضان 6 ساعات يومية أو 36 أسبوعياً؛ تراعى الاستثناءات."],"aliases":["دوام","ساعات العمل","رمضان","ورديات","working hours","shift","ramadan"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"99","title":"استثناءات ساعات العمل","group":"ساعات العمل","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["يمكن تعديل ساعات بعض الفئات إلى 9 أو 7 ساعات وفق قرار الوزير."],"aliases":["فئات","صناعات","خطرة","متقطعة","استثناء","hazard"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"100","title":"العمل بالتناوب","group":"ساعات العمل","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["العمل بالتناوب قد يتجاوز الحد بموافقة الوزارة؛ متوسط ثلاثة أسابيع أو أقل يبقى ضمن 8 يومياً أو 48 أسبوعياً."],"aliases":["تناوب","تبادل المناوبات","مناوبات","shift rotation","متوسط"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"101","title":"فترات الراحة اليومية","group":"ساعات العمل","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["الأصل ألا تتجاوز الفترة المتصلة 5 ساعات دون استراحة لا تقل عن 30 دقيقة.","مدة البقاء بمكان العمل لا تتجاوز 12 ساعة يومياً؛ تراعى الاستثناءات."],"aliases":["استراحة","راحة يومية","غداء","break","متواصلة","متتالية"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"104","title":"الراحة الأسبوعية","group":"ساعات العمل","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["راحة أسبوعية مدفوعة لمدة متصلة لا تقل عن 24 ساعة.","الأصل الجمعة ويمكن تبديل اليوم وفق الشروط؛ لا تستبدل الراحة بالنقد."],"aliases":["راحة أسبوعية","يوم الراحة","عطلة اسبوعية","weekend","weekly rest","الجمعة"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"106","title":"الحالات الاستثنائية للعمل","group":"ساعات العمل","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["استثناءات التشغيل تشمل الجرد والطوارئ والضغط غير العادي والمواسم؛ لها ضوابط.","في الحالات المحددة لا يتجاوز الفعلي 10 ساعات يومياً أو 60 أسبوعياً."],"aliases":["طوارئ","جرد","موسم","ضغط عمل","emergency","استثنائية"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"107","title":"العمل الإضافي","group":"الأجور","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["أجر الإضافي يعادل أجر الساعة مع زيادة 50% من أجرها الأساسي.","يجوز الاستبدال بإجازة تعويضية مدفوعة بموافقة العامل، وفق اللائحة."],"aliases":["إضافي","إضافية","أوفر تايم","overtime","عمل زائد","تعويض"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"109","title":"الإجازة السنوية","group":"الإجازات","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["الحد السنوي 21 يوماً مدفوعة؛ يصبح 30 بعد خمس سنوات متصلة.","لا يستعاض عنها نقداً أثناء الخدمة؛ تراعى مواعيد الإبلاغ."],"aliases":["إجازة سنوية","إجازات سنوية","annual leave","vacation","رصيد الإجازة","عطلة سنوية"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"110","title":"تأجيل الإجازة السنوية","group":"الإجازات","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["التأجيل للسنة التالية ممكن بموافقة صاحب العمل؛ تأجيل المنشأة يخضع لضوابط 90 يوماً ثم موافقة مكتوبة وحد زمني."],"aliases":["تأجيل","ترحيل الاجازة","carry over","postpone"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"111","title":"رصيد الإجازة عند انتهاء العمل","group":"الإجازات","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["تدفع قيمة أيام الإجازة المستحقة التي لم تستخدم عند مغادرة العمل، وبنسبة جزء السنة."],"aliases":["رصيد غير مستخدم","رصيد متبقي","بدل الإجازة","unused leave"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"113","title":"إجازة المناسبات","group":"الإجازات","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["خمسة أيام للزواج أو وفاة الزوج أو أصل أو فرع؛ ثلاثة لوفاة الأخ أو الأخت.","ثلاثة أيام عند ولادة مولود خلال سبعة أيام من الولادة."],"aliases":["زواج","وفاة","مولود","bereavement","marriage"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"116","title":"الإجازة دون أجر","group":"الإجازات","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["يتفق الطرفان على مدة الإجازة غير المدفوعة؛ يوقف العقد فيما تجاوز 20 يوماً ما لم يتفقا خلاف ذلك."],"aliases":["بدون راتب","بلا أجر","دون أجر","غير مدفوعة","unpaid leave"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"},{"id":"117","title":"الإجازة المرضية","group":"الإجازات","url":"https://www.hrsd.gov.sa/شروط-العمل-وظروفه","children":["للمرض المثبت، أول 30 يوماً بأجر كامل، ثم 60 يوماً بثلاثة أرباع الأجر، ثم 30 بلا أجر.","السنة تبدأ من أول إجازة مرضية؛ سواء كانت متصلة أو متفرقة."],"aliases":["مرضية","مرض","مريض","sick leave","إجازة صحية"],"source":"وزارة الموارد البشرية والتنمية الاجتماعية"}],"policies":[{"id":"HR-01","dept":"الموارد البشرية","title":"الإجازة السنوية","text":"الإجازة السنوية 14 يوم لجميع الموظفين في أول 5 سنوات.","article":"109"},{"id":"HR-02","dept":"الموارد البشرية","title":"إجازة الموظف طويل الخدمة","text":"الإجازة السنوية 30 يوم بعد 5 سنوات خدمة متصلة.","article":"109"},{"id":"OP-01","dept":"العمليات","title":"ساعات التشغيل العادية","text":"الدوام العادي حسب المعيار اليومي 10 ساعات فعلية يوميا دون استثناء نظامي.","article":"98"},{"id":"OP-02","dept":"العمليات","title":"الجدول الأسبوعي","text":"الدوام العادي حسب المعيار الأسبوعي 48 ساعة أسبوعيا.","article":"98"},{"id":"PAY-01","dept":"المالية","title":"صرف الأجر الشهري","text":"يتم صرف الراتب الشهري كل 2 شهر.","article":"90"},{"id":"PAY-02","dept":"المالية","title":"تعويض الساعات الإضافية","text":"زيادة أجر الساعة الأساسية 25% عن العمل الإضافي المدفوع.","article":"107"},{"id":"PAY-03","dept":"المالية","title":"قرض الموظفين","text":"نسبة خصم قرض صاحب العمل 15% من أجر العامل.","article":"92"},{"id":"PAY-04","dept":"المالية","title":"مجموع الحسومات","text":"إجمالي الحسومات 40% من الأجر دون استثناء قضائي.","article":"93"},{"id":"OP-03","dept":"العمليات","title":"فترات الاستراحة","text":"العمل 7 ساعات متواصلة قبل استراحة 20 دقيقة دون استثناء نظامي.","article":"101"},{"id":"OP-04","dept":"العمليات","title":"الراحة الأسبوعية","text":"الراحة الأسبوعية المدفوعة 24 ساعة متصلة.","article":"104"},{"id":"HR-03","dept":"الموارد البشرية","title":"أحكام فترة التجربة","text":"مدة التجربة في عقد العمل 210 يوم.","article":"53"},{"id":"FIN-01","dept":"المالية","title":"تصفية الحقوق","text":"تصفية المستحقات خلال 30 يوم بعد إنهاء صاحب العمل للعقد.","article":"88"},{"id":"HR-04","dept":"الموارد البشرية","title":"الإجازة المرضية","text":"الإجازة المرضية تعتمد على موافقة المدير والحالة الصحية.","article":"117"},{"id":"OP-05","dept":"العمليات","title":"العمل في رمضان","text":"دوام المسلمين في رمضان حسب المعيار اليومي 6 ساعات فعلية يوميا.","article":"98"},{"id":"IT-01","dept":"تقنية المعلومات","title":"كلمات المرور","text":"تغيير كلمات مرور حسابات الشبكة كل 90 يوم.","article":null}],"tests":[["كم يوم عطلة سنوية للموظف؟",["109"]],["إجازة الموظف بعد خدمة طويلة",["109"]],["هل يحق ترحيل الإجازة للسنة التالية؟",["110"]],["كيف أعوض الرصيد غير المستخدم عند الاستقالة؟",["111"]],["كم لازم الشركة تدفع عن الأوفر تايم؟",["107"]],["ما الحد الأعلى للدوام في رمضان؟",["98"]],["متى يلزم بريك أثناء الدوام؟",["101"]],["هل يمكن استبدال يوم الراحة الأسبوعية بالفلوس؟",["104"]],["كم يستغرق إنهاء المخالصة من الشركة؟",["88"]],["الراتب ينزل كل شهرين هل هذا طبيعي؟",["90"]],["كم يستقطع من راتبي لسداد قرض الشركة؟",["92"]],["هل ممكن مجموع الخصم يتجاوز نص الراتب؟",["93"]],["تحت الاختبار لمدة أكثر من ستة أشهر",["53"]],["هل يجب وجود نسخة للموظف من العقد؟",["51"]],["كيف تحسب مكافأة نهاية الخدمة لأول خمس سنوات؟",["84"]],["استحقاق المكافأة عند الاستقالة",["85"]],["كم يوم أقدر أغيب بسبب مرض مثبت؟",["117"]],["إجازة بدون راتب لمدة طويلة",["116"]],["عطلة الزواج أو فقد فرد من الأسرة",["113"]],["مناوبات بمتوسط ثلاثة أسابيع",["100"]],["وقت عمل إضافي أثناء الجرد السنوي",["106"]],["تعديل الساعات في صناعة خطرة",["99"]],["When is monthly salary paid?",["90"]],["Annual paid vacation entitlement",["109"]],["How long is a probation period?",["53"]],["Unpaid leave and suspended contract",["116"]],["كيف أغير كلمة مرور الواي فاي؟",[]],["كم سعر سهم شركة تقنية؟",[]]],"variations":[{"id":"VAR-01","title":"الإجازة السنوية","dept":"الموارد البشرية","text":"الإجازة السنوية 10 يوم لجميع الموظفين في أول 5 سنوات.","article":"109","synthetic":true},{"id":"VAR-02","title":"الإجازة السنوية","dept":"الموارد البشرية","text":"الإجازة السنوية 20 يوم لجميع الموظفين في أول 5 سنوات.","article":"109","synthetic":true},{"id":"VAR-03","title":"الإجازة السنوية","dept":"الموارد البشرية","text":"الإجازة السنوية 21 يوم لجميع الموظفين في أول 5 سنوات.","article":"109","synthetic":true},{"id":"VAR-04","title":"الإجازة السنوية","dept":"الموارد البشرية","text":"الإجازة السنوية 28 يوم لجميع الموظفين في أول 5 سنوات.","article":"109","synthetic":true},{"id":"VAR-05","title":"صرف الأجر","dept":"المالية","text":"يتم صرف الراتب الشهري كل 1 شهر.","article":"90","synthetic":true},{"id":"VAR-06","title":"صرف الأجر","dept":"المالية","text":"يتم صرف الراتب الشهري كل 2 شهر.","article":"90","synthetic":true},{"id":"VAR-07","title":"صرف الأجر","dept":"المالية","text":"يتم صرف الراتب الشهري كل 3 شهر.","article":"90","synthetic":true},{"id":"VAR-08","title":"ساعات العمل","dept":"العمليات","text":"الدوام العادي حسب المعيار اليومي 7 ساعات فعلية يوميا دون استثناء نظامي.","article":"98","synthetic":true},{"id":"VAR-09","title":"ساعات العمل","dept":"العمليات","text":"الدوام العادي حسب المعيار اليومي 8 ساعات فعلية يوميا دون استثناء نظامي.","article":"98","synthetic":true},{"id":"VAR-10","title":"ساعات العمل","dept":"العمليات","text":"الدوام العادي حسب المعيار اليومي 9 ساعات فعلية يوميا دون استثناء نظامي.","article":"98","synthetic":true},{"id":"VAR-11","title":"ساعات العمل","dept":"العمليات","text":"الدوام العادي حسب المعيار اليومي 10 ساعات فعلية يوميا دون استثناء نظامي.","article":"98","synthetic":true},{"id":"VAR-12","title":"التجربة","dept":"الموارد البشرية","text":"مدة التجربة في عقد العمل 90 يوم.","article":"53","synthetic":true},{"id":"VAR-13","title":"التجربة","dept":"الموارد البشرية","text":"مدة التجربة في عقد العمل 180 يوم.","article":"53","synthetic":true},{"id":"VAR-14","title":"التجربة","dept":"الموارد البشرية","text":"مدة التجربة في عقد العمل 200 يوم.","article":"53","synthetic":true},{"id":"VAR-15","title":"استقطاع القرض","dept":"المالية","text":"نسبة خصم قرض صاحب العمل 5% من أجر العامل.","article":"92","synthetic":true},{"id":"VAR-16","title":"استقطاع القرض","dept":"المالية","text":"نسبة خصم قرض صاحب العمل 10% من أجر العامل.","article":"92","synthetic":true},{"id":"VAR-17","title":"استقطاع القرض","dept":"المالية","text":"نسبة خصم قرض صاحب العمل 12% من أجر العامل.","article":"92","synthetic":true},{"id":"VAR-18","title":"الراحة الأسبوعية","dept":"العمليات","text":"الراحة الأسبوعية المدفوعة 18 ساعة متصلة.","article":"104","synthetic":true},{"id":"VAR-19","title":"الراحة الأسبوعية","dept":"العمليات","text":"الراحة الأسبوعية المدفوعة 24 ساعة متصلة.","article":"104","synthetic":true},{"id":"VAR-20","title":"الراحة الأسبوعية","dept":"العمليات","text":"الراحة الأسبوعية المدفوعة 36 ساعة متصلة.","article":"104","synthetic":true}],"lsa":{"vocab":{"مده":319,"التجربه":107,"يحدد":364,"عقد":267,"العمل":137,"صراحه":257,"اجماليها":61,"لا":290,"يتجاوز":360,"180":2,"يوما":375,"لكل":295,"طرف":263,"انهاء":164,"العقد":135,"خلال":226,"تراعي":194,"تفاصيل":205,"اللايحه":142,"تجربه":191,"تحت":192,"الاختبار":92,"probation":36,"اختبار":64,"الموظف":155,"توثيق":208,"يحرر":365,"بنسختين":183,"نسخه":339,"ويوثق":358,"وفق":354,"الاحكام":89,"ذات":233,"الصله":131,"يمكن":372,"للعامل":299,"اثبات":53,"العلاقه":136,"غير":274,"المكتوبه":151,"وطلب":352,"كتابه":289,"employment":25,"contract":21,"مكافاه":329,"نهايه":343,"الخدمه":118,"عند":271,"انتهاء":163,"نصف":340,"اجر":57,"شهر":254,"سنويا":251,"لاول":293,"خمس":227,"سنوات":250,"ثم":213,"سنه":249,"لاحقه":292,"الحساب":114,"بالاجر":171,"الاخير":93,"وتحتسب":349,"اجزاء":59,"السنه":125,"نسبيا":338,"مستحقات":324,"severance":43,"gratuity":27,"الاستقاله":100,"ثلث":211,"المكافاه":150,"بعد":178,"سنتين":248,"حتي":217,"ثلثان":212,"وقبل":355,"عشر":265,"كامله":287,"من":332,"استقاله":77,"استقال":76,"resignation":38,"ترك":196,"تصفيه":201,"المستحقات":148,"تصفي":200,"حقوق":220,"العامل":134,"اسبوع":67,"صاحب":255,"اسبوعين":69,"مخالصه":317,"حقوقه":221,"final":26,"settlement":42,"دوريه":231,"صرف":258,"الاجور":88,"يدفع":367,"راتب":235,"الشهري":130,"مره":322,"في":278,"الشهر":129,"واليومي":347,"اسبوعيا":68,"علي":268,"الاقل":103,"لاجر":291,"القطعه":141,"احكام":63,"الدفعات":120,"رواتب":239,"اجور":62,"salary":41,"payroll":34,"wage":49,"الحسم":115,"الاجر":87,"للحقوق":296,"الخاصه":117,"يستدعي":368,"موافقه":335,"مكتوبه":330,"الا":84,"حالات":216,"نظاميه":341,"محدده":316,"استرداد":75,"قرض":283,"بحد":175,"10":0,"الاستثناءات":98,"حسم":218,"خصم":222,"اقتطاع":82,"deduction":22,"استقطاع":78,"سقف":247,"اجمالي":60,"الحسومات":116,"الاصل":101,"ان":162,"مجموع":315,"توجد":209,"استثناءات":72,"قضاييه":284,"حسومات":219,"خصومات":223,"الخصم":119,"deductions":23,"الراتب":121,"ساعات":244,"الاساسيه":95,"الحد":113,"العادي":133,"8":14,"فعليه":277,"يوميا":376,"او":165,"48":8,"معيار":327,"المنشاه":154,"للمسلمين":302,"رمضان":238,"6":11,"يوميه":377,"36":7,"دوام":230,"ورديات":351,"working":52,"hours":29,"shift":44,"ramadan":37,"تعديل":202,"بعض":179,"الفيات":140,"الي":159,"9":15,"7":13,"قرار":282,"الوزير":157,"فيات":279,"صناعات":259,"خطره":224,"متقطعه":312,"استثناء":71,"hazard":28,"بالتناوب":172,"قد":281,"بموافقه":182,"الوزاره":156,"متوسط":314,"ثلاثه":210,"اسابيع":66,"اقل":83,"يبقي":359,"ضمن":261,"تناوب":207,"تبادل":186,"المناوبات":153,"مناوبات":333,"rotation":40,"فترات":275,"الراحه":122,"اليوميه":161,"تتجاوز":189,"الفتره":138,"المتصله":143,"5":9,"دون":232,"استراحه":74,"تقل":206,"عن":270,"30":6,"دقيقه":229,"البقاء":104,"بمكان":181,"12":1,"ساعه":245,"راحه":236,"غداء":273,"break":19,"متواصله":313,"متتاليه":309,"الاسبوعيه":96,"اسبوعيه":70,"مدفوعه":318,"لمده":304,"متصله":310,"24":5,"الجمعه":111,"ويمكن":357,"تبديل":188,"اليوم":160,"الشروط":128,"تستبدل":197,"بالنقد":173,"يوم":374,"عطله":266,"weekend":50,"weekly":51,"rest":39,"الحالات":112,"الاستثناييه":99,"للعمل":300,"التشغيل":108,"تشمل":199,"الجرد":110,"والطواري":345,"والضغط":344,"والمواسم":346,"لها":305,"ضوابط":262,"المحدده":145,"الفعلي":139,"60":12,"طواري":264,"جرد":214,"موسم":336,"ضغط":260,"عمل":269,"emergency":24,"استثناييه":73,"الاضافي":102,"يعادل":371,"الساعه":124,"مع":326,"زياده":243,"50":10,"اجرها":58,"الاساسي":94,"يجوز":363,"الاستبدال":97,"باجازه":169,"تعويضيه":204,"اضافي":80,"اضافيه":81,"اوفر":166,"تايم":185,"overtime":33,"زايد":240,"تعويض":203,"الاجازه":86,"السنويه":127,"السنوي":126,"21":4,"يصبح":370,"يستعاض":369,"عنها":272,"نقدا":342,"اثناء":54,"مواعيد":334,"الابلاغ":85,"اجازه":56,"سنويه":252,"اجازات":55,"annual":17,"leave":30,"vacation":48,"رصيد":237,"تاجيل":184,"التاجيل":105,"للسنه":298,"التاليه":106,"ممكن":331,"يخضع":366,"لضوابط":294,"90":16,"وحد":350,"زمني":241,"ترحيل":195,"carry":20,"over":32,"postpone":35,"تدفع":193,"قيمه":285,"ايام":168,"المستحقه":149,"التي":109,"لم":303,"تستخدم":198,"مغادره":328,"وبنسبه":348,"جزء":215,"مستخدم":325,"متبقي":308,"بدل":176,"unused":47,"المناسبات":152,"خمسه":228,"للزواج":297,"وفاه":353,"الزوج":123,"اصل":79,"فرع":276,"لوفاه":306,"الاخ":90,"الاخت":91,"ولاده":356,"مولود":337,"سبعه":246,"الولاده":158,"زواج":242,"bereavement":18,"marriage":31,"يتفق":361,"الطرفان":132,"المدفوعه":146,"يوقف":373,"فيما":280,"تجاوز":190,"20":3,"ما":307,"يتفقا":362,"خلاف":225,"ذلك":234,"بدون":177,"بلا":180,"unpaid":46,"المرضيه":147,"للمرض":301,"المثبت":144,"اول":167,"باجر":170,"كامل":286,"بثلاثه":174,"ارباع":65,"تبدا":187,"مرضيه":321,"سواء":253,"كانت":288,"متفرقه":311,"مرض":320,"مريض":323,"sick":45,"صحيه":256},"idf":[2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.4816045,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,2.4816045,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.4816045,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,2.299283,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,2.7047481,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,2.7047481,2.7047481,2.9924302,1.4519851,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,2.9924302,2.1451323,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,2.9924302,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.299283,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,2.9924302,2.9924302,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.4816045,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,2.9924302,2.9924302,2.9924302,2.9924302,2.9924302,2.299283,3.3978953,3.3978953,2.4816045,3.3978953,3.3978953,3.3978953,2.4816045,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.1451323,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.7047481,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.4816045,2.4816045,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,2.9924302,3.3978953,2.299283,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.1451323,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.4816045,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,3.3978953,2.9924302,3.3978953,3.3978953,2.299283,2.4816045,2.9924302],"projection":[[0.0497986,0.0512096,-0.0090523,-0.0219955,-0.0059474,0.0898344,0.0823396,-0.0171377,0.0176099,-0.032723,0.0370898,-0.0846322,0.0687275,0.1058003,0.0038188],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.112288,-0.0547383,0.0785223,-0.1061388,-0.0336349,-0.0170495,0.0034953,0.030655,0.0008042,0.0385669,-0.0136488,-0.0871543,0.0700776,-0.1214802,0.0280983],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0702189,0.1102354,-0.0765257,-0.0284034,-0.0082512,-0.0203666,-0.0286789,0.0043767,-0.0369178,0.0216946,-0.117284,0.0257829,-0.0366014,0.0115162,0.0107531],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0595514,0.0153619,-0.0073088,-0.0395009,-0.0437904,-0.0145258,0.0595718,-0.0073705,0.0640259,0.005945,0.0061517,-0.0648788,0.1265182,-0.0141622,0.0575828],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0702189,0.1102354,-0.0765257,-0.0284034,-0.0082512,-0.0203666,-0.0286789,0.0043767,-0.0369178,0.0216946,-0.117284,0.0257829,-0.0366014,0.0115162,0.0107531],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.1194423,-0.1217967,0.0137429,-0.0485612,-0.1040613,-0.07252,-0.0122585,0.00843,0.0205896,-0.0410312,0.014786,-0.0139463,0.0336179,0.0087766,-0.0342677],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0702189,0.1102354,-0.0765257,-0.0284034,-0.0082512,-0.0203666,-0.0286789,0.0043767,-0.0369178,0.0216946,-0.117284,0.0257829,-0.0366014,0.0115162,0.0107531],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.1032986,-0.0766448,-0.0285865,-0.1015041,-0.0445507,-0.028208,-0.0078994,0.0877223,0.0664682,0.0561598,0.0071426,-0.1131646,0.0433237,-0.1441566,-0.0185146],[0.1372052,-0.1205406,0.0275326,0.0617895,-0.1269857,-0.0146865,-7.63e-05,-0.1477705,0.141632,0.1698961,0.0045879,-0.0099694,-0.0216869,0.0304698,0.0916851],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.1207555,0.1739753,-0.0867461,0.0020626,-0.0340077,-0.0124388,-0.035892,-0.0884308,-0.0079512,-0.0686823,-0.1192831,-0.0167001,0.0147097,0.0094495,0.0238609],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0448497,0.02509,0.1859234,-0.0534456,0.0665771,-0.0157767,-0.1038213,0.0232381,0.0077669,0.0485335,0.0203194,0.0363649,-0.0522086,0.0086191,-0.0022509],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0651618,0.0973901,0.0031334,-0.0117009,0.0340143,-0.0460566,0.1444499,-0.0362942,0.1029331,-0.0491626,0.0987885,0.081485,0.0439983,-0.0378645,-0.0562092],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0599014,0.0539344,0.1374535,-0.0347107,0.041167,0.0117645,-0.0558691,0.0199591,-0.0322079,-0.0124903,0.0164236,-0.0287551,-0.0193924,0.0309632,0.0734962],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0529752,0.0362458,0.0712219,-0.0342443,0.0218941,0.110007,0.017055,0.0156418,-0.0348899,-0.0148402,0.0408363,-0.0848222,-0.0418272,0.0627904,0.0218511],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.2179282,-0.2190084,0.0006696,-0.0907255,-0.2094175,-0.0447887,0.0009855,0.0339984,-0.0685501,-0.0979574,0.0243541,0.12755,0.0042233,0.0539608,-0.0539337],[0.0761234,-0.0019439,0.0290639,-0.0658612,0.0019595,0.1695506,0.1742895,0.0298653,0.093242,-0.0256267,0.0280917,-0.0930423,-0.0620889,-0.0149546,-0.0430607],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.083112,0.0899309,0.0394691,-0.043867,0.0168012,0.0907955,0.0101723,-0.0014174,-0.0655545,-0.0164726,0.0222038,-0.0749063,-0.0389475,0.0573676,0.0369887],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0420899,-0.0641454,-0.0551095,-0.0271647,0.1582925,-0.0049476,-0.0077273,-0.0991154,-0.0632935,0.0153954,-0.0167957,-0.0757057,0.0213455,0.0173781,-0.1348155],[0.0593709,0.0453883,0.1632953,-0.0472192,0.0795991,0.0105372,0.0169689,0.0264298,0.0832426,-0.0277304,-0.0071267,0.0594473,-0.0659799,-0.0023417,-0.0180908],[0.041751,-0.010889,-0.0039057,0.0560622,-0.0319062,0.0709187,-0.0439332,-0.111705,0.0984203,0.2264701,0.0276051,0.0716029,0.0030649,0.0644288,-0.0455188],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0731363,-0.0051313,0.0551619,0.200072,0.0413894,0.0294637,0.0351924,0.1453734,-0.0231218,0.007249,-0.097903,-0.0127577,0.1289554,-0.0649502,-0.0199883],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0361844,0.0202425,0.1500018,-0.0431196,0.053714,-0.0127286,-0.0837624,0.0187483,0.0062663,0.0391565,0.0163936,0.0293389,-0.0421216,0.0069538,-0.001816],[0.0537942,0.0827032,-0.0168786,-0.0111615,-0.0123601,-0.0270187,0.0696447,-0.0430617,0.0687263,-0.0468711,0.0092207,-0.0283897,0.1931561,0.1136525,0.0388281],[0.0992792,0.0618659,-0.0575184,-0.0639263,-0.0032698,-0.0402661,-0.03189,0.0022297,-0.0606994,0.0176402,-0.1294536,0.0263591,0.0062454,-0.0134864,-0.0539512],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0419468,0.0157505,-0.0005249,-0.0311262,0.0009258,0.199731,0.0886583,0.0101133,-0.0348701,-0.0160409,0.0620868,-0.1343211,-0.061023,0.0897552,-0.0314861],[0.0301991,0.0223664,0.0598822,-0.0226073,0.0744303,0.0233771,0.1757252,0.0175102,0.203003,-0.0856503,-0.047976,0.1258636,-0.0788286,-0.0428979,-0.1101602],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0763876,-0.1047391,-0.0141837,-0.0431344,0.097199,-0.0708499,0.053891,-0.0669304,-0.016709,0.0133277,-0.0546287,0.000823,-0.0315833,-0.0192292,0.1097414],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0706549,0.0501494,0.2352324,-0.0651224,0.0800451,-0.0077749,-0.1204922,0.0308466,-0.0099125,0.0362454,0.0264373,0.0170689,-0.0560654,0.0236957,0.036246],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0815282,-0.0980326,-0.0331584,-0.040653,-0.0068885,-0.0596438,0.0337207,0.0005115,0.0363888,-0.0198049,0.0256183,-0.0095169,-0.038232,0.0161958,0.1195648],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0671895,-0.06414,0.0027424,-0.0647101,-0.0401814,0.0377333,0.0237071,0.0144772,-0.0971363,-0.0008807,-0.0350137,0.0878842,0.0226305,-0.0463606,-0.0525126],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0669572,0.1062675,-0.0363339,-0.020094,-0.0097349,-0.0236078,0.0304242,-0.039608,-0.0018899,-0.027764,-0.0114749,-0.0128179,0.0992051,0.059794,0.0392678],[0.0751346,-0.0240344,-0.0522097,0.1415222,0.054267,0.1490164,-0.145709,-0.0841623,0.0791797,-0.0113404,0.0520775,0.0878043,0.0454277,-0.0572526,0.0316346],[0.0888708,-0.0337489,0.0586412,0.2262002,-0.0454926,-0.0769781,0.0791138,0.0769046,-0.0535684,0.0314223,-0.0297061,-0.0588274,-0.0247984,0.031338,-0.0367245],[0.0404424,-0.0379984,-0.0057412,0.0810477,0.0547435,-0.0704942,0.0844649,-0.0082972,-0.0347465,0.0374793,-0.0111931,-0.0301862,-0.0895488,0.0270361,0.0854519],[0.2076671,0.0633744,-0.0753165,0.0759147,0.0217604,0.05537,-0.0340161,-0.0084948,-0.0923986,-0.008677,0.0119567,0.0670923,-0.0700006,0.0423589,-0.039503],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0524076,-0.0078171,0.0211169,0.1131193,0.0007732,0.0492519,-0.008083,0.0029031,0.0414893,0.1208379,-0.026726,0.0318898,0.0557097,0.0062559,-0.032064],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0665464,0.0408997,-0.0377018,-0.0366763,-0.0481209,0.0523613,0.0245093,-0.000823,-0.1045357,-0.0020871,-0.0253461,0.0864531,-0.0221434,-0.0192446,0.0370018],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0586288,-0.0808043,-0.0381556,-0.0112815,0.0297403,-0.0655153,0.0139604,-0.0144616,0.0119804,-0.0522358,0.0269874,0.0395831,-0.0683488,0.0911956,0.0948952],[0.0717045,-0.0357732,-0.032385,0.1647737,0.1180399,0.1142994,-0.0767819,0.1026768,0.0090354,-0.0495111,0.0222444,0.0870509,0.1480344,-0.0644028,0.0656835],[0.1845635,0.1894017,-0.1920807,-0.0815922,-0.0216032,-0.0809527,-0.0403062,0.1065332,0.077023,0.0631972,0.0088196,-0.0617451,-0.0293512,-0.0679533,0.0135236],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0606972,-0.053169,0.002827,-0.0647816,-0.0718298,-0.0009082,0.0448859,0.0288914,0.0543677,0.0583007,0.0026064,-0.096344,0.0500833,-0.1408802,0.0718785],[0.0814279,-0.0356149,-0.1208135,-0.0379301,-0.0053384,-0.0510187,-0.1092098,0.1782274,0.1212932,-0.0341803,0.1101339,-0.0506863,-0.1072829,0.0680864,-0.0395251],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.060065,0.0903319,-0.0941499,-0.0271368,-0.0095077,-0.0207872,-0.0439847,0.0415016,0.0013829,0.0482162,-0.1942042,0.0458227,-0.0679406,0.0208353,-0.0159933],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0912092,-0.1067796,-0.0618629,-0.0167351,0.1839319,0.0286209,-0.0609921,-0.0583769,-0.0677096,-0.0177686,-0.0030071,-0.0078784,0.1064565,-0.0298927,-0.1314426],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.067496,-0.0614534,0.025848,-0.0054332,-0.105185,-0.0253129,0.0135895,-0.0118656,0.0510753,0.0140947,-0.0001641,-0.06129,0.0210238,-0.0499183,0.0406455],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0727864,0.017147,-0.0552709,-0.0066368,-0.0599767,0.0795318,-0.013937,-0.0181934,-0.0135462,0.1303122,-0.0865267,0.1315862,-0.0493735,0.0220774,-0.0127126],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0656977,-0.0532607,-0.0241802,-0.0533495,-0.1067927,0.147543,0.0722281,0.0390496,-0.1594172,0.0030917,-0.0216258,0.2013712,-0.0497577,-0.0474772,0.0427266],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0599014,0.0539344,0.1374535,-0.0347107,0.041167,0.0117645,-0.0558691,0.0199591,-0.0322079,-0.0124903,0.0164236,-0.0287551,-0.0193924,0.0309632,0.0734962],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.1246774,0.0426854,0.0612427,-0.0052985,0.0311885,0.0681039,0.0149213,0.044202,-0.0864164,-0.0133394,-0.0326229,-0.0651939,0.041904,0.0075118,-0.0291271],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0465705,-0.0381753,-0.063058,0.0917646,0.1143116,0.115747,-0.103955,0.047318,0.0212773,-0.0596739,0.0719098,0.1049252,0.1066446,-0.0421801,0.0841079],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.049978,0.0385823,0.1495167,-0.0404826,0.0493513,-0.0005014,-0.0726278,0.0201332,-0.0134933,0.0138702,0.0170695,0.0003037,-0.0319958,0.0197221,0.0372837],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0360033,-0.001575,0.0197036,0.1567417,0.0001402,-0.0825386,0.0936984,0.0578789,-0.0821642,0.0544495,0.0110582,-0.0551316,-0.0868939,0.043794,-0.0403116],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0671564,0.0534477,-0.1285594,-0.0360018,0.0108614,-0.0213539,-0.0934254,0.1460642,0.0953586,0.0470348,-0.0476021,-0.050213,-0.1025332,-0.0043725,-0.0309095],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0928626,-0.0961296,-0.0213739,-0.0722357,-0.0482689,0.0303275,0.0954196,0.003099,-0.0099681,0.055858,-0.0214439,-0.0016749,-0.0190946,-0.1263019,0.1696108],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0839834,-0.0288842,-0.0717588,0.1372488,0.1151301,0.0976836,-0.107061,0.1592565,0.0586887,-0.0330305,0.0486186,0.0391531,0.0979319,-0.0663309,0.0473091],[0.0889428,-0.1224369,-0.0466699,-0.0603104,0.1796048,-0.0507087,0.0201747,-0.1153331,-0.0704907,0.0185637,-0.0521303,-0.0585723,0.0162311,-0.0062146,-0.0747958],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0919834,-0.0291719,0.1127697,0.0297976,-0.0934227,-0.0359395,-0.0455804,-0.0351525,0.0218454,-0.033976,0.0059693,-0.0338823,-0.0185973,0.0556554,0.0437457],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0704592,-0.0123072,0.0240424,0.107163,-0.1085207,0.0192547,-0.0890057,-0.1567294,0.0527159,-0.1479385,-0.0355027,-0.0662131,-0.0816475,-0.0777342,-0.0228091],[0.0630236,0.0458803,0.2035973,-0.0560286,0.0687169,-0.0050905,-0.1028268,0.0268926,-0.0112341,0.0279874,0.0229799,0.0108813,-0.047182,0.0222292,0.036629],[0.1170862,-0.1333416,-0.0336277,-0.064991,-0.0476856,-0.1038302,-0.0522862,0.0483323,-0.0218638,-0.13102,0.0662584,0.0896184,-0.006849,0.1560133,-0.0946279],[0.0749352,0.1216027,-0.0529757,-0.0274705,-0.0063558,-0.0183688,-0.0111524,-0.0330872,-0.0723598,-0.0065069,-0.0312818,0.0037466,-0.0024279,0.0013054,0.0366667],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.1756089,0.2765166,-0.0354143,-0.040024,0.0151894,-0.1108717,0.0504805,-0.0907763,-0.1065125,-0.0070018,0.20416,0.0478679,0.0536781,-0.0732331,0.0425356],[0.049978,0.0385823,0.1495167,-0.0404826,0.0493513,-0.0005014,-0.0726278,0.0201332,-0.0134933,0.0138702,0.0170695,0.0003037,-0.0319958,0.0197221,0.0372837],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0969661,-0.1346645,-0.057175,-0.0654886,0.2097791,-0.0516518,0.0187016,-0.1342267,-0.0825559,0.0214985,-0.0553319,-0.0730035,0.0203001,-0.0029019,-0.1004948],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0944128,-0.0995827,0.0307153,-0.1008524,0.0110417,-0.0576257,-0.0157347,-0.004551,-0.0720554,-0.0051904,-0.0618106,0.0080539,0.1036854,-0.0629986,-0.1678626],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0417497,-0.0714793,-0.0307415,-0.0009223,0.1051077,-0.0529909,0.0686907,-0.0738307,0.0153618,0.0176069,-0.0325777,-0.0029032,-0.0852694,0.0081845,0.2045984],[0.0665342,-0.0307446,-0.0390641,0.0082727,0.0136705,0.2042804,0.0202047,0.041812,-0.0668576,-0.0344235,0.0547937,0.0625604,0.0025751,0.0043586,0.0409456],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0392135,0.0244029,-0.0003806,0.0895916,-0.0462115,0.05007,-0.0899863,-0.1474288,0.0339732,-0.149555,-0.0385875,-0.0624924,-0.0870029,-0.114791,-0.0295999],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0494179,-0.0029725,0.033397,0.1654866,0.0174418,-0.0305673,0.0635045,0.0911103,-0.0524397,0.0313633,-0.0353327,-0.0340298,0.0089186,-0.004477,-0.0293556],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0420899,-0.0641454,-0.0551095,-0.0271647,0.1582925,-0.0049476,-0.0077273,-0.0991154,-0.0632935,0.0153954,-0.0167957,-0.0757057,0.0213455,0.0173781,-0.1348155],[0.0584408,-0.0312605,0.0909113,-0.0647504,0.0325723,-0.0308029,-0.0501711,0.007842,-0.0269783,0.0181887,-0.0174115,0.0186401,0.021602,-0.0228201,-0.0713872],[0.0623983,-0.0035404,0.0405008,0.2219971,0.0174923,-0.0603251,0.0972859,0.1119775,-0.0820626,0.0509941,-0.0313458,-0.0539066,-0.0224095,0.0113122,-0.0438893],[0.0563215,-0.0211052,0.0241796,0.0748622,-0.09186,0.0012028,-0.0565627,-0.1035765,0.0404674,-0.0940191,-0.0215907,-0.0436825,-0.0502801,-0.0363483,-0.0121374],[0.0496968,0.0373534,-0.0108107,0.0233546,-0.0230246,0.0228341,0.0133736,-0.0805002,0.0869394,0.0934164,0.0191545,0.0224769,0.1020622,0.092627,-0.0034801],[0.049978,0.0385823,0.1495167,-0.0404826,0.0493513,-0.0005014,-0.0726278,0.0201332,-0.0134933,0.0138702,0.0170695,0.0003037,-0.0319958,0.0197221,0.0372837],[0.129341,-0.1338575,-0.1419356,0.0268848,0.157362,0.0010093,-0.1063143,0.0505347,0.0433809,-0.0970975,0.1103198,0.0594411,-0.0150959,0.087875,0.0595586],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.1197887,-0.0486401,0.0170657,0.0935212,-0.1211778,-0.1136102,0.0387049,-0.0115159,0.0295217,-0.070433,0.043046,-0.0176434,0.0188778,0.1728106,-0.0056215],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0905355,0.1054471,-0.0305221,0.0085551,-0.027607,0.0881734,0.0246578,-0.0920774,-0.0019542,-0.0944539,0.0006204,-0.0955249,0.0184195,0.0387877,0.0062152],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0419468,0.0157505,-0.0005249,-0.0311262,0.0009258,0.199731,0.0886583,0.0101133,-0.0348701,-0.0160409,0.0620868,-0.1343211,-0.061023,0.0897552,-0.0314861],[0.0178361,0.0132099,0.0353674,-0.0133522,0.0439598,0.0138069,0.1037861,0.0103418,0.1198968,-0.0505865,-0.0283354,0.0743371,-0.0465574,-0.0253362,-0.0650624],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.1423808,0.0545049,0.2233424,-0.0318788,0.0988157,-0.0104382,0.0091917,0.057272,0.056309,-0.0319583,-0.0417781,0.035298,0.0737778,0.0118292,-0.0378545],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0642951,-0.0362916,0.0157337,0.1491437,0.0651797,-0.0525415,0.0896933,0.0476409,-0.0401762,0.0366257,-0.0472518,-0.0321232,-0.0320269,-0.0001988,0.0696553],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0728381,-0.0774233,0.0022119,0.0174604,-0.0927539,-0.0627932,-0.0315257,-0.0029525,0.0267868,-0.0776236,0.0424125,0.0299153,-0.0290233,0.1102975,-0.0082657],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.0813583,-0.0532518,0.0835005,-0.0889815,-0.0043288,-0.0282686,-0.0242454,0.0206709,0.0011754,0.0438493,-0.0145123,-0.0284465,0.0430711,-0.0868589,-0.0307317],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0322531,0.0602925,-0.0214622,0.0052449,0.0060715,-0.0557088,0.0365487,-0.0305042,-0.0311758,0.0165078,0.1469946,0.0447975,-0.0122499,-0.0893568,-0.028484],[0.0353787,0.0318545,0.0811823,-0.0205007,0.0243139,0.0069483,-0.0329972,0.0117881,-0.0190225,-0.007377,0.0097001,-0.0169832,-0.0114535,0.0182874,0.0434081],[0.060065,0.0903319,-0.0941499,-0.0271368,-0.0095077,-0.0207872,-0.0439847,0.0415016,0.0013829,0.0482162,-0.1942042,0.0458227,-0.0679406,0.0208353,-0.0159933],[0.0301991,0.0223664,0.0598822,-0.0226073,0.0744303,0.0233771,0.1757252,0.0175102,0.203003,-0.0856503,-0.047976,0.1258636,-0.0788286,-0.0428979,-0.1101602],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0275053,-0.022547,-0.0372431,0.0541977,0.0675143,0.0683621,-0.0613975,0.0279468,0.0125667,-0.0352444,0.0424711,0.0619705,0.062986,-0.0249122,0.0496755],[0.0962662,-0.0586497,0.0939237,-0.0060772,-0.0429963,-0.0155542,-0.0686488,-0.0639827,0.0389855,0.099312,-0.0037923,0.0370742,0.015068,0.0282381,-0.076133],[0.1156395,0.0027385,0.1118454,0.1649989,-0.0340337,0.023433,-0.0502697,0.0083723,0.0060425,-0.0790858,-0.0685081,-0.0561463,0.0259226,-0.0550581,0.0098593],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0606972,-0.053169,0.002827,-0.0647816,-0.0718298,-0.0009082,0.0448859,0.0288914,0.0543677,0.0583007,0.0026064,-0.096344,0.0500833,-0.1408802,0.0718785],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0358487,-0.0314025,0.0016697,-0.038261,-0.0424238,-0.0005364,0.0265103,0.0170637,0.0321104,0.0344333,0.0015394,-0.0569023,0.02958,-0.0832061,0.0424526],[0.0459388,-0.0570356,-0.0487888,0.0472506,0.1141285,0.0326419,-0.0183423,-0.0137903,0.0190574,-0.0218807,0.0204581,0.0530656,0.0111181,-0.0176824,0.1501674],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0586604,-0.0963143,-0.0557378,-0.0149416,0.1748995,-0.049241,0.0564747,-0.1165744,-0.0193927,0.0235136,-0.0374264,-0.0419342,-0.0639917,0.0162469,0.1100613],[0.0493878,-0.0141581,-0.0104201,-0.0385778,-0.0443334,0.1658035,0.0764248,0.0216473,-0.0850359,-0.0070461,0.0232186,0.0146388,-0.052621,0.0267616,0.0015529],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.1024484,-0.0376466,-0.0589292,-0.0453362,0.0296036,0.1563726,0.0252706,-0.0093766,0.0551195,0.1190728,0.0716129,-0.1646397,-0.0420146,0.030224,-0.074903],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0493878,-0.0141581,-0.0104201,-0.0385778,-0.0443334,0.1658035,0.0764248,0.0216473,-0.0850359,-0.0070461,0.0232186,0.0146388,-0.052621,0.0267616,0.0015529],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0407805,0.0073382,-0.0903724,-0.0248525,0.0179484,-0.01197,-0.0801062,0.141344,0.1074626,0.0249307,0.060648,-0.0840803,-0.0762994,-0.0172707,-0.0256518],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0360033,-0.001575,0.0197036,0.1567417,0.0001402,-0.0825386,0.0936984,0.0578789,-0.0821642,0.0544495,0.0110582,-0.0551316,-0.0868939,0.043794,-0.0403116],[0.0483112,-0.0174817,0.0367467,-0.0203893,0.1202193,-0.0069751,0.1904849,-0.0229815,0.1867692,-0.0662718,-0.0591961,0.1093345,-0.113774,-0.0335219,0.0094046],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0517477,-0.0885967,-0.0381033,-0.0011431,0.1302783,-0.0656809,0.0851404,-0.0915112,0.0190405,0.0218232,-0.0403792,-0.0035985,-0.1056892,0.0101444,0.2535945],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0317717,0.0488459,-0.0099688,-0.0065922,-0.0073001,-0.0159577,0.0411333,-0.0254329,0.0405908,-0.0276828,0.0054459,-0.0167674,0.1140811,0.067125,0.0229325],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0419147,-0.0495362,-0.0251691,-0.0122654,-0.0283084,-0.0430951,-0.0247178,0.0271845,0.0045308,-0.0697125,0.049885,0.0466611,-0.0272483,0.0987185,-0.0130859],[0.0246581,-0.0422168,-0.0181564,-0.0005447,0.0620783,-0.0312973,0.0405698,-0.0436056,0.0090729,0.0103989,-0.0192409,-0.0017147,-0.0503615,0.0048339,0.1208391],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0442579,0.0718205,-0.0312883,-0.0162245,-0.0037538,-0.0108489,-0.0065868,-0.0195418,-0.0427369,-0.0038431,-0.0184755,0.0022128,-0.001434,0.000771,0.0216559],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0407805,0.0073382,-0.0903724,-0.0248525,0.0179484,-0.01197,-0.0801062,0.141344,0.1074626,0.0249307,0.060648,-0.0840803,-0.0762994,-0.0172707,-0.0256518],[0.1054071,0.0954038,0.0283767,0.0897429,-0.0075838,-0.0324281,-0.0273135,-0.0996446,-0.0255968,0.0715764,0.0872765,0.023458,-0.0880413,-0.0557815,-0.0480274],[0.024859,-0.0378853,-0.0325486,-0.0160439,0.0934901,-0.0029221,-0.0045639,-0.0585391,-0.0373822,0.0090928,-0.0099198,-0.044713,0.012607,0.0102638,-0.0796242],[0.0240856,0.0043341,-0.0533754,-0.0146783,0.0106006,-0.0070697,-0.047312,0.08348,0.0634692,0.0147245,0.0358197,-0.0496592,-0.0450636,-0.0102003,-0.0151503],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0354754,0.0533515,-0.0556064,-0.0160274,-0.0056154,-0.0122773,-0.0259781,0.0245115,0.0008168,0.0284772,-0.1147001,0.0270636,-0.0401268,0.0123057,-0.0094459],[0.0875913,0.0825003,-0.002865,0.0433553,0.0370767,-0.0002837,0.0991144,0.0574713,0.1097598,-0.0338422,-0.1345578,0.0573709,0.0648865,0.0169039,-0.0446238],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0348498,-0.0024451,0.0262849,0.0953354,0.0197223,0.0140396,0.0167694,0.0692712,-0.0110177,0.0034542,-0.0466513,-0.0060791,0.061448,-0.0309491,-0.0095245],[0.0212641,-0.0009302,0.0116373,0.0925742,8.28e-05,-0.0487486,0.0553398,0.0341842,-0.0485275,0.0321587,0.0065312,-0.0325616,-0.0513209,0.0258655,-0.0238087],[0.0313053,-0.025379,-0.011522,-0.0254213,-0.0508873,0.070305,0.0344171,0.0186074,-0.0759631,0.0014732,-0.0103048,0.0959545,-0.0237098,-0.0226231,0.0203595],[0.0231601,0.0144128,-0.0002248,0.0529143,-0.0272933,0.0295721,-0.0531473,-0.0870738,0.0200651,-0.0883296,-0.0227904,-0.036909,-0.0513853,-0.0677974,-0.0174822],[0.0247745,0.0093025,-0.00031,-0.0183836,0.0005468,0.1179643,0.052363,0.0059731,-0.0205948,-0.009474,0.0366695,-0.0793322,-0.0360412,0.0530109,-0.0185962],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0449882,-0.0474517,0.014636,-0.0480567,0.0052614,-0.027459,-0.0074977,-0.0021686,-0.0343348,-0.0024733,-0.0294531,0.0038377,0.0494066,-0.0300192,-0.0799874],[0.0246588,-0.0064312,-0.0023067,0.0331112,-0.0188443,0.0418857,-0.0259476,-0.0659748,0.0581286,0.1337569,0.016304,0.0422898,0.0018102,0.0380527,-0.0268841],[0.0471311,0.0522786,-0.0086525,0.0861465,0.0054199,-0.0919927,0.0809236,0.0032408,-0.0701924,0.0428592,0.1352058,0.0107758,-0.0559851,-0.055915,-0.0460527],[0.0407927,-0.0383777,0.0276807,0.0320916,-0.0770134,-0.0282064,-0.0110795,-0.030537,0.0258855,-0.0184288,-0.0017258,-0.0126924,-0.0057075,0.0265241,0.0037002],[0.0213711,0.0119555,0.0885935,-0.0254671,0.0317243,-0.0075177,-0.0494714,0.0110731,0.003701,0.0231265,0.0096823,0.017328,-0.0248777,0.004107,-0.0010725],[0.1438843,-0.1128852,0.0405375,-0.0073302,-0.1182474,0.0187922,0.0524393,0.0568846,-0.0277861,0.0286411,-0.0578753,-0.0103689,0.0889971,-0.1339468,0.0043485],[0.1072745,0.1503559,-0.0114526,-0.0433417,0.0055831,-0.0234697,-0.0178411,-0.0063357,-0.0148636,-0.0076142,-0.0862013,-0.0032677,0.0445993,0.07193,0.0573683],[0.0701338,0.0913036,0.0439402,-0.0323429,0.0181067,-0.0034351,-0.0348605,-0.0068285,-0.0543897,-0.0098812,-0.0077283,-0.0130079,-0.0113496,0.0167841,0.0573]]}};
+    </script>
+    <script>
+      /* Shared Arabic normalization and tokenization. */
+(function (root) {
+  const normalize = (s) =>
+    String(s)
+      .toLowerCase()
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي")
+      .replace(/[\u064b-\u065f\u0640]/g, "")
+      .replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x));
+  const tokenize = (s) => normalize(s).match(/[a-z0-9\u0621-\u064a]+/g) || [];
+
+  const api = { normalize, tokenize };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.AegisText = api;
+})(globalThis);
+
+/* Naive, Hybrid and Advanced retrieval over a local LSA index. */
+(function (root) {
+  const { normalize, tokenize } =
+    typeof module !== "undefined" ? require("./text.js") : root.AegisText;
+  const counts = (a) => {
+    const m = {};
+    for (const t of a) m[t] = (m[t] || 0) + 1;
+    return m;
+  };
+  const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  const unit = (a) => {
+    const n = Math.sqrt(dot(a, a));
+    return n ? a.map((x) => x / n) : a;
+  };
+  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  const round = (x) => Math.round(x * 1000) / 1000;
+  function createRetriever(data) {
+    const docs = data.docs,
+      lookup = Object.fromEntries(docs.map((d) => [d.id, d]));
+    const stop = new Set(
+      tokenize(
+        "من في على الى عن هل ما كم كيف او و ان هو هي كل هذا التي الذي بعد قبل خلال مع عند يوم ايام ساعات ساعة العمل العامل الموظف شركة can is the what how to of in for a an days day",
+      ),
+    );
+    const terms = (s) => tokenize(s).filter((t) => !stop.has(t));
+    const text = (d) => d.title + " " + d.children.join(" ");
+    const train = docs.map((d) => terms(text(d))),
+      N = docs.length,
+      avg = train.reduce((s, a) => s + a.length, 0) / N;
+    const df = {};
+    for (const a of train) for (const t of new Set(a)) df[t] = (df[t] || 0) + 1;
+    const idf = (t) => Math.log(1 + (N - (df[t] || 0) + 0.5) / ((df[t] || 0) + 0.5));
+    function sparse(s) {
+      let v = {};
+      for (const [t, c] of Object.entries(counts(terms(s)))) v[t] = (1 + Math.log(c)) * idf(t);
+      return v;
+    }
+    function cosine(a, b) {
+      let n = 0,
+        aa = 0,
+        bb = 0;
+      for (const t in a) {
+        aa += a[t] ** 2;
+        n += a[t] * (b[t] || 0);
+      }
+      for (const t in b) bb += b[t] ** 2;
+      return aa && bb ? n / Math.sqrt(aa * bb) : 0;
+    }
+    const sparseDocs = docs.map((d) => sparse(text(d)));
+    function latent(s) {
+      const { vocab, idf, projection } = data.lsa;
+      let v = Array(projection[0].length).fill(0);
+      for (const [t, c] of Object.entries(counts(tokenize(s)))) {
+        let idx = vocab[t];
+        if (idx === undefined) continue;
+        const w = (1 + Math.log(c)) * idf[idx];
+        for (let j = 0; j < v.length; j++) v[j] += w * projection[idx][j];
+      }
+      return unit(v);
+    }
+    const latentDocs = docs.map((d) => latent(text(d) + " " + d.aliases.join(" ")));
+    function bm25(q, i) {
+      const words = counts(train[i]),
+        k = 1.4,
+        b = 0.75;
+      return [...new Set(terms(q))].reduce((s, t) => {
+        let f = words[t] || 0;
+        return s + (idf(t) * f * (k + 1)) / (f + k * (1 - b + (b * train[i].length) / avg));
+      }, 0);
+    }
+    function hits(q, d) {
+      const canon = (s) =>
+        tokenize(s)
+          .map((t) => t.replace(/^(?:وال|ال)/, ""))
+          .join(" ");
+      const n = " " + canon(q) + " ";
+      return d.aliases.filter((a) => n.includes(" " + canon(a) + " ")).length;
+    }
+    function rewrite(q) {
+      const matched = docs.filter((d) => hits(q, d) > 0);
+      return {
+        expanded:
+          q +
+          (matched.length
+            ? " " + matched.map((d) => d.title + " " + d.aliases.slice(0, 2).join(" ")).join(" ")
+            : ""),
+        matched: matched.map((d) => d.id),
+      };
+    }
+    function retrieve(q, mode = "advanced", k = 3) {
+      if (!q.trim()) return { hits: [], trace: { query: q, expanded: q, ms: 0, mode } };
+      const start = now(),
+        rw = mode === "advanced" ? rewrite(q) : { expanded: q, matched: [] },
+        sv = sparse(q),
+        qv = latent(rw.expanded);
+      let scores = docs.map((d, i) => ({
+        id: d.id,
+        i,
+        lex: bm25(q, i),
+        base: cosine(sv, sparseDocs[i]),
+        sem: Math.max(0, dot(qv, latentDocs[i])),
+        alias: hits(q, d),
+        child: Math.max(
+          ...d.children.map((c) => cosine(sparse(rw.expanded), sparse(d.title + " " + c))),
+        ),
+      }));
+      const rank = (prop) =>
+        Object.fromEntries(
+          [...scores]
+            .filter((x) => x[prop] > 0)
+            .sort((a, b) => b[prop] - a[prop])
+            .map((x, i) => [x.id, i + 1]),
+        );
+      let lr = rank("lex"),
+        sr = rank("sem");
+      for (const x of scores) {
+        const fusion = (lr[x.id] ? 1 / (60 + lr[x.id]) : 0) + (sr[x.id] ? 1 / (60 + sr[x.id]) : 0);
+        x.fusion = fusion;
+        if (mode === "naive") x.score = x.base;
+        else if (mode === "hybrid") x.score = fusion;
+        else x.score = 0.38 * x.sem + 0.25 * x.child + 0.2 * x.base + 0.17 * Math.min(1, x.alias);
+        // Relevance threshold rather than always returning arbitrary zero-score results.
+        x.relevant =
+          mode === "naive"
+            ? x.base >= 0.08
+            : mode === "hybrid"
+              ? x.lex > 0 || x.sem >= 0.3
+              : x.alias > 0 || x.base >= 0.13 || (x.child >= 0.22 && x.sem >= 0.28);
+      }
+      // The advanced candidate union is ranked using child and parent relevance.
+      scores = scores.filter((x) => x.relevant).sort((a, b) => b.score - a.score);
+      const h = scores.slice(0, k).map((x) => {
+        let d = lookup[x.id];
+        let child = d.children
+          .map((c, i) => ({ i, score: cosine(sparse(rw.expanded), sparse(d.title + " " + c)) }))
+          .sort((a, b) => b.score - a.score)[0];
+        return {
+          ...d,
+          match: d.children[child.i],
+          score: round(x.score),
+          lex: round(x.lex),
+          sem: round(x.sem),
+          child: round(x.child),
+          aliases: x.alias,
+        };
+      });
+      return {
+        hits: h,
+        trace: {
+          query: q,
+          expanded: rw.expanded,
+          ms: round(now() - start),
+          mode,
+          candidates: scores.length,
+        },
+      };
+    }
+    return { retrieve, docs };
+  }
+  const api = { createRetriever };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.AegisRetrieval = api;
+})(globalThis);
+
+/* Bounded policy checks. A retrieved reference is required for every finding. */
+(function (root) {
+  const { normalize } = typeof module !== "undefined" ? require("./text.js") : root.AegisText;
+  // Spelled-out Arabic numbers, so "خمسة عشر يوماً" is read like "15 يوم".
+  const UNITS = {
+    واحد: 1,
+    اثنين: 2,
+    اثنان: 2,
+    ثلاث: 3,
+    ثلاثه: 3,
+    اربع: 4,
+    اربعه: 4,
+    خمس: 5,
+    خمسه: 5,
+    ست: 6,
+    سته: 6,
+    سبع: 7,
+    سبعه: 7,
+    ثمان: 8,
+    ثماني: 8,
+    ثمانيه: 8,
+    تسع: 9,
+    تسعه: 9,
+    عشر: 10,
+    عشره: 10,
+  };
+  const TENS = {
+    عشرين: 20,
+    عشرون: 20,
+    ثلاثين: 30,
+    ثلاثون: 30,
+    اربعين: 40,
+    اربعون: 40,
+    خمسين: 50,
+    خمسون: 50,
+    ستين: 60,
+    ستون: 60,
+    سبعين: 70,
+    سبعون: 70,
+    ثمانين: 80,
+    ثمانون: 80,
+    تسعين: 90,
+    تسعون: 90,
+  };
+  const HUNDREDS = { ميه: 100, مايه: 100, ميتين: 200, مايتين: 200, ميتان: 200, مايتان: 200 };
+  const DUALS = {
+    يومين: "2 يوم",
+    يومان: "2 يوم",
+    شهرين: "2 شهر",
+    شهران: "2 شهر",
+    ساعتين: "2 ساعه",
+    ساعتان: "2 ساعه",
+    سنتين: "2 سنه",
+    سنتان: "2 سنه",
+  };
+  function digits(s) {
+    const out = [];
+    let total = null,
+      last = null;
+    const flush = () => {
+      if (total !== null) out.push(String(total));
+      total = last = null;
+    };
+    for (const word of s.split(/\s+/)) {
+      const w = total !== null && word.startsWith("و") && word !== "واحد" ? word.slice(1) : word;
+      const teen = (w === "عشر" || w === "عشره") && last !== null && last < 10;
+      const value =
+        w === "احد" || w === "اثنا" || w === "اثني"
+          ? null
+          : (UNITS[w] ?? TENS[w] ?? HUNDREDS[w] ?? null);
+      if (teen) {
+        total += 10;
+        last = null;
+      } else if (value !== null) {
+        const joins = total !== null && (word !== w || w === "واحد");
+        if (!joins) {
+          flush();
+          total = 0;
+        }
+        total += value;
+        last = value;
+      } else {
+        flush();
+        out.push(DUALS[word] ?? word);
+      }
+    }
+    flush();
+    return out.join(" ").replace(/(\d+)\s*(?:بالميه|بالمايه|في الميه|في المايه)/g, "$1%");
+  }
+  // Wording that can change the meaning of a clause and that no rule below evaluates.
+  const RESTRICTIVE =
+    /(?:^| )[وف]?(?:لا يحق|لا يستحق|لا يمنح|لا تمنح|لا يدفع|لا توجد|لا يوجد|ولا|ولن|يحرم|يمنع|يلغي|تلغي|يسقط|تسقط|يفصل|تفصل|فصل الموظف|فصل العامل|انهاء الخدمه|دون|بدون|بلا|غير|الا|باستثناء|ماعدا|ما عدا|نصف|ربع|ثلث|ضعف)(?= |$|[.،؛])/;
+  const DEDUCTION = /(?:خصم|يخصم|تخصم|حسم|يحسم|تحسم|حسومات|غرامه)/;
+  // Subjects a clause may raise, by the article that would have to check them.
+  const TOPICS = {
+    109: ["اجازه سنويه", "الاجازه السنويه", "اجازات سنويه", "annual leave"],
+    98: ["دوام", "ساعات العمل"],
+    90: ["الراتب الشهري", "راتب الشهري", "الاجر الشهري", "اجر الشهري"],
+    107: ["اضافي"],
+    92: ["قرض"],
+    93: ["حسومات"],
+    101: ["استراحه"],
+    104: ["راحه اسبوعيه", "الراحه الاسبوعيه"],
+    53: ["مده التجربه", "فتره التجربه"],
+    88: ["تصفيه"],
+    none: ["مرضيه", "مكافاه", "ترحيل", "استقاله", "اجازه الزواج"],
+  };
+  // Segment independent provisions before binding numeric values to a rule.
+  const TOPIC_START =
+    "(?:مده التجربه|فتره التجربه|(?:ال)?اجازه السنويه|(?:ال)?اجازه سنويه|(?:ال)?راحه الاسبوعيه|راحه اسبوعيه|(?:ال)?راتب الشهري|(?:ال)?اجر الشهري|(?:ال)?دوام|ساعات العمل|اجمالي الحسومات|مجموع الحسومات|تصفية المستحقات|تصفيه المستحقات|تصفيه الحقوق|(?:ال)?اجازه المرضيه)";
+  const JOIN = new RegExp("\\s+و\\s*(?=" + TOPIC_START + ")", "g");
+  function clauses(text) {
+    return normalize(text)
+      .split(/\n+|[؛;!?؟]+|\.(?=\s|$)/)
+      .flatMap((s) => s.split(JOIN))
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  function createScreening(retrieve) {
+    // Rules only operate when matching explicit policy text and the cited article was retrieved.
+    // Unsupported wording / exception scope is referred to human review, not certified.
+    function screenClause(policy, mode = "advanced") {
+      const q = policy.text,
+        s = digits(normalize(q)),
+        ret = retrieve(q, mode, 5);
+      const h = ret.hits;
+      const topics = Object.entries(TOPICS)
+        .filter(([id, words]) => id !== "none" && words.some((w) => s.includes(w)))
+        .map(([id]) => id);
+      if (new Set(topics).size > 1)
+        return {
+          ...policy,
+          status: "review",
+          severity: "review",
+          explanation: "توجد موضوعات متداخلة لم يمكن عزل قيمها رقميًا؛ تتطلب مراجعة بشرية.",
+          actions: [],
+          checks: [],
+          evidence: h,
+          trace: ret.trace,
+        };
+      let applicable = [],
+        result = null;
+      const has = (...words) => words.some((w) => s.includes(normalize(w)));
+      const used = new Set();
+      let found = null;
+      // Remember where each number came from: a number that no rule consumed blocks a "pass".
+      const number = (re) => {
+        const m = s.match(re);
+        found = m ? m.index + m[0].indexOf(m[1]) : null;
+        return m ? Number(m[1]) : null;
+      };
+      const detected = (id, value, limit, op, unit, action) => {
+        if (value === null || !Number.isFinite(value)) return;
+        const violated = op === "max" ? value > limit : value < limit;
+        applicable.push({
+          id,
+          observed: value,
+          limit,
+          unit,
+          operator: op,
+          violated,
+          action,
+          at: found,
+        });
+        found = null;
+      };
+      if (has("إجازة سنوية", "الإجازة السنوية", "إجازات سنوية", "annual leave")) {
+        const years = number(/(?:بعد|خدمه)\s*(\d+)\s*سن/),
+          yearsAt = found;
+        number(/(?:اول|خلال)\s*(\d+)\s*سن/);
+        const periodAt = found;
+        const v = number(/(\d+)\s*(?:يوم|ايام|day)/);
+        if (v !== null && (years !== null || has("أول", "جميع الموظفين"))) {
+          used.add(yearsAt);
+          used.add(periodAt);
+        }
+        if (v !== null && (years !== null || has("أول", "جميع الموظفين")))
+          detected(
+            "109",
+            v,
+            years !== null && years >= 5 ? 30 : 21,
+            "min",
+            "يوم",
+            "مواءمة الحد السنوي مع مدة الخدمة ومراجعة الرصيد.",
+          );
+      }
+      if (
+        has("دوام", "الدوام", "ساعات العمل") &&
+        has("المعيار") &&
+        !has("موافقة الوزارة", "تناوب", "موسم", "طوارئ", "جرد")
+      ) {
+        let weekly = has("أسبوعي"),
+          ramadan = has("رمضان");
+        if (!ramadan || has("المسلمين"))
+          detected(
+            "98",
+            number(/(\d+)\s*ساع/),
+            ramadan ? (weekly ? 36 : 6) : weekly ? 48 : 8,
+            "max",
+            "ساعة",
+            "تعديل جدول العمل والتحقق من الاستثناءات المعتمدة.",
+          );
+      }
+      if (has("راتب الشهري", "أجر الشهري", "الراتب الشهري"))
+        detected(
+          "90",
+          number(/كل\s*(\d+)\s*شهر/),
+          1,
+          "max",
+          "شهر",
+          "ضبط جدول الصرف الشهري والتحقق من سجلات الرواتب.",
+        );
+      if (
+        has("الإضافي", "الإضافية", "overtime") &&
+        has("زيادة", "زياده", "زيادة أجر") &&
+        !has("إجازة تعويضية")
+      )
+        detected(
+          "107",
+          /(?:دون|بدون|بلا)\s*(?:اي\s*)?زياده/.test(s) ? 0 : number(/(\d+)\s*[%٪]/),
+          50,
+          "min",
+          "%",
+          "مراجعة معادلة الأجر الإضافي وأساس احتساب الزيادة.",
+        );
+      if (has("قرض صاحب العمل") && has("خصم", "حسم"))
+        detected("92", number(/(\d+)\s*[%٪]/), 10, "max", "%", "مراجعة نسب استقطاع قروض المنشأة.");
+      if (has("إجمالي الحسومات", "مجموع الحسومات", "مجموع الخصم") && !has("بموافقة المحكمة"))
+        detected(
+          "93",
+          number(/(\d+)\s*[%٪]/),
+          50,
+          "max",
+          "%",
+          "مراجعة مجموع الحسومات والاستثناءات القضائية.",
+        );
+      if (has("متواصلة", "متتالية") && has("استراحة") && !has("طوارئ", "موافقة الوزارة")) {
+        detected(
+          "101",
+          number(/(\d+)\s*ساع/),
+          5,
+          "max",
+          "ساعة",
+          "إعادة توزيع الاستراحات والتحقق من استثناءات طبيعة العمل.",
+        );
+        detected(
+          "101",
+          number(/استراحه\s*(\d+)\s*دقيق/),
+          30,
+          "min",
+          "دقيقة",
+          "تعديل مدة الاستراحة اليومية.",
+        );
+      }
+      if (has("الراحة الأسبوعية", "راحة أسبوعية") && has("مدفوعة") && !has("تجميع"))
+        detected("104", number(/(\d+)\s*ساع/), 24, "min", "ساعة", "مراجعة جدول الراحة الأسبوعية.");
+      if (has("مدة التجربة", "فترة التجربة")) {
+        const days = number(/(\d+)\s*(?:يوم|ايام)/),
+          action = "تعديل مدة التجربة في العقود ومراجعة اللائحة.";
+        if (days !== null) detected("53", days, 180, "max", "يوم", action);
+        // Six months may be slightly over 180 days, so it is left to a human.
+        else {
+          const months = number(/(\d+)\s*(?:شهر|اشهر)/);
+          if (months !== 6) detected("53", months, 6, "max", "شهر", action);
+        }
+      }
+      if (has("تصفية المستحقات", "تصفية الحقوق") && has("إنهاء صاحب العمل", "إنهاء العامل"))
+        detected(
+          "88",
+          number(/(\d+)\s*(?:يوم|ايام)/),
+          has("إنهاء العامل") ? 14 : 7,
+          "max",
+          "يوم",
+          "مراجعة إجراءات المخالصة والمدة النظامية.",
+        );
+      // A retrieved article is mandatory; lexical detection alone cannot authorize the finding.
+      const verified = applicable.filter((c) => h.some((d) => d.id === c.id));
+      const fails = verified.filter((c) => c.violated);
+      verified.forEach((c) => used.add(c.at));
+      let rest = s
+        .replace(/دون استثناء (?:نظامي|قضايي)/g, "")
+        .replace(/دون (?:اي )?زياده/g, fails.some((c) => c.id === "107") ? "" : "$&");
+      const unread = [...s.matchAll(/\d+/g)].some((m) => !used.has(m.index));
+      const deductionChecked = verified.some((c) => c.id === "92" || c.id === "93");
+      const unchecked = Object.entries(TOPICS).some(
+        ([id, words]) => words.some((w) => s.includes(w)) && !verified.some((c) => c.id === id),
+      );
+      const partial =
+        unchecked ||
+        unread ||
+        RESTRICTIVE.test(rest) ||
+        (!deductionChecked && DEDUCTION.test(rest));
+      const status = fails.length
+        ? "risk"
+        : verified.length && verified.length === applicable.length && !partial
+          ? "pass"
+          : "review";
+      let severity =
+        status === "risk"
+          ? fails.some((c) => ["90", "107", "92", "88", "98"].includes(c.id))
+            ? "high"
+            : "medium"
+          : status === "review"
+            ? "review"
+            : "low";
+      const explanation =
+        status === "risk"
+          ? fails
+              .map(
+                (c) =>
+                  `القيمة المذكورة ${c.observed} ${c.unit}؛ الحد ${c.operator === "max" ? "الأعلى" : "الأدنى"} ${c.limit} ${c.unit} [م${c.id}].`,
+              )
+              .join(" ")
+          : status === "pass"
+            ? "لم يظهر تعارض في القيم المحددة التي أمكن فحصها؛ لا يعني ذلك اعتماد السياسة كاملة."
+            : "المعلومات أو المرجع غير كافيين للفحص الآلي. تحتاج السياسة إلى مراجعة بشرية.";
+      const note =
+        partial && verified.length ? " في النص أجزاء لم تُفحص آلياً وتحتاج مراجعة بشرية." : "";
+      const actions = [...new Set(fails.map((c) => c.action))];
+      return {
+        ...policy,
+        status,
+        severity,
+        explanation: explanation + (status === "pass" ? "" : note),
+        actions,
+        checks: verified.map(({ at, ...c }) => c),
+        evidence: h,
+        trace: ret.trace,
+      };
+    }
+    function screen(policy, mode = "advanced") {
+      const parts = clauses(policy.text);
+      if (parts.length <= 1) return screenClause(policy, mode);
+      const items = parts.map((text) => screenClause({ ...policy, text }, mode));
+      const checks = items.flatMap((r, i) => r.checks.map((c) => ({ ...c, clause: i + 1 }))),
+        evidence = [...new Map(items.flatMap((r) => r.evidence).map((d) => [d.id, d])).values()];
+      const status = items.some((r) => r.status === "risk")
+        ? "risk"
+        : items.every((r) => r.status === "pass")
+          ? "pass"
+          : "review";
+      const severity =
+        status === "risk"
+          ? items.some((r) => r.severity === "high")
+            ? "high"
+            : "medium"
+          : status === "pass"
+            ? "low"
+            : "review";
+      return {
+        ...policy,
+        status,
+        severity,
+        checks,
+        evidence,
+        actions: [...new Set(items.flatMap((r) => r.actions))],
+        explanation: items.map((r, i) => "البند " + (i + 1) + ": " + r.explanation).join(" "),
+        trace: {
+          ...items[0].trace,
+          ms: items.reduce((a, r) => a + r.trace.ms, 0),
+          clauses: items.length,
+        },
+      };
+    }
+    return screen;
+  }
+  const api = { createScreening };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.AegisScreening = api;
+})(globalThis);
+
+/* Retrieval evaluation against the labeled query set. */
+(function (root) {
+  function createEvaluation(data, retrieve) {
+    function benchmark() {
+      return ["naive", "hybrid", "advanced"].map((mode) => {
+        let hit1 = 0,
+          hit3 = 0,
+          rr = 0,
+          out = 0,
+          positive = 0,
+          unknown = 0,
+          t = 0,
+          details = [];
+        for (const [q, relevant] of data.tests) {
+          const r = retrieve(q, mode, 3),
+            ids = r.hits.map((h) => h.id),
+            idx = ids.findIndex((id) => relevant.includes(id));
+          t += r.trace.ms;
+          if (relevant.length) {
+            positive++;
+            if (idx === 0) hit1++;
+            if (idx >= 0) {
+              hit3++;
+              rr += 1 / (idx + 1);
+            }
+          } else {
+            unknown++;
+            if (!ids.length) out++;
+          }
+          details.push({ q, relevant, ids, hit: relevant.length ? idx >= 0 : !ids.length });
+        }
+        return {
+          mode,
+          hit1: hit1 / positive,
+          hit3: hit3 / positive,
+          mrr: rr / positive,
+          abstain: out / unknown,
+          avgMs: t / data.tests.length,
+          positive,
+          unknown,
+          details,
+        };
+      });
+    }
+    return benchmark;
+  }
+  const api = { createEvaluation };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.AegisEvaluation = api;
+})(globalThis);
+
+/* Composition root: retrieval, screening, and evaluation. */
+(function (root) {
+  const text = typeof module !== "undefined" ? require("./text.js") : root.AegisText;
+  const { createRetriever } =
+    typeof module !== "undefined" ? require("./retrieval.js") : root.AegisRetrieval;
+  const { createScreening } =
+    typeof module !== "undefined" ? require("./screening.js") : root.AegisScreening;
+  const { createEvaluation } =
+    typeof module !== "undefined" ? require("./evaluation.js") : root.AegisEvaluation;
+  function create(data) {
+    const { retrieve, docs } = createRetriever(data);
+    return {
+      retrieve,
+      screen: createScreening(retrieve),
+      benchmark: createEvaluation(data, retrieve),
+      docs,
+      data,
+    };
+  }
+  const api = { create, normalize: text.normalize, tokenize: text.tokenize };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.AEGIS = api;
+})(globalThis);
+
+    </script>
+    <script>
+      const eng = AEGIS.create(DATA),
+  $ = (id) => document.getElementById(id);
+const escapeHTML = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+const E = escapeHTML,
+  names = { risk: "تعارض محتمل", pass: "لا تعارض في الفحص", review: "يحتاج مراجعة" },
+  priority = { high: "عالية", medium: "متوسطة", review: "غير محسومة", low: "منخفضة" };
+const colors = { risk: "#b4494d", pass: "#397f6d", review: "#b18b3a" };
+let results = DATA.policies.map((p) => eng.screen(p)),
+  current = null,
+  generatedAvailable = false,
+  uploadedClauses = [];
+function flag(s) {
+  return '<span class="flag ' + s + '">' + names[s] + "</span>";
+}
+function page(name) {
+  document.querySelectorAll(".page").forEach((x) => x.classList.toggle("active", x.id === name));
+  document
+    .querySelectorAll(".nav")
+    .forEach((x) => x.classList.toggle("active", x.dataset.page === name));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".nav").forEach((x) => (x.onclick = () => page(x.dataset.page)));
+function num(s) {
+  return results.filter((x) => x.status === s).length;
+}
+
+function overview() {
+  const n = results.length,
+    red = num("risk"),
+    green = num("pass"),
+    amber = num("review");
+  $("kpis").innerHTML = [
+    ["السياسات المفحوصة", n, "", "سياسات داخلية افتراضية"],
+    ["تعارضات محتملة", red, "red", "تستدعي تحققًا وتصحيحًا"],
+    ["دون تعارض في الفحص", green, "teal", "في الشروط المدعومة فقط"],
+    ["تحتاج مراجعة", amber, "amber", "أدلة أو تفاصيل غير كافية"],
+  ]
+    .map(
+      ([a, b, c, d]) =>
+        '<div class="card kpi"><small>' +
+        a +
+        '</small><span class="value ' +
+        c +
+        '">' +
+        b +
+        '</span><div class="hint">' +
+        d +
+        "</div></div>",
+    )
+    .join("");
+  const a = (red / n) * 100,
+    b = a + (green / n) * 100;
+  $("ring").innerHTML =
+    '<div class="ring" style="background:conic-gradient(' +
+    colors.risk +
+    " 0 " +
+    a +
+    "%," +
+    colors.pass +
+    " " +
+    a +
+    "% " +
+    b +
+    "%," +
+    colors.review +
+    " " +
+    b +
+    '% 100%)"><div class="ring-inner"><strong>' +
+    n +
+    '</strong><small>سياسة</small></div></div><div class="legend">' +
+    ["risk", "pass", "review"]
+      .map(
+        (s) =>
+          '<div><span><i class="dot" style="background:' +
+          colors[s] +
+          '"></i>' +
+          names[s] +
+          "</span><b>" +
+          num(s) +
+          "</b></div>",
+      )
+      .join("") +
+    "</div>";
+  const groups = [...new Set(results.map((x) => x.dept))];
+  $("departments").innerHTML = groups
+    .map((g) => {
+      let a = results.filter((x) => x.dept === g);
+      return (
+        '<div><div class="bar-label"><span>' +
+        E(g) +
+        "</span><span>" +
+        a.length +
+        ' سياسة</span></div><div class="track">' +
+        ["risk", "pass", "review"]
+          .map(
+            (s) =>
+              '<span title="' +
+              names[s] +
+              '" style="background:' +
+              colors[s] +
+              ";width:" +
+              (100 * a.filter((x) => x.status === s).length) / a.length +
+              '%"></span>',
+          )
+          .join("") +
+        "</div></div>"
+      );
+    })
+    .join("");
+  rows();
+  refreshSamples();
+}
+function rows() {
+  const q = $("filter").value.trim().toLowerCase(),
+    s = $("statusFilter").value;
+  let filtered = results.filter(
+    (r) =>
+      (s === "all" || r.status === s) &&
+      (!q || [r.title, r.id, r.dept, r.text].join(" ").toLowerCase().includes(q)),
+  );
+  $("policyRows").innerHTML = filtered.length
+    ? filtered
+        .map(
+          (r) =>
+            '<tr class="clickrow" data-id="' +
+            E(r.id) +
+            '" tabindex="0"><td><b>' +
+            E(r.title) +
+            '</b><br><small class="ltr">' +
+            E(r.id) +
+            "</small></td><td>" +
+            E(r.dept) +
+            "</td><td>" +
+            flag(r.status) +
+            '</td><td class="' +
+            (r.severity === "high"
+              ? "red"
+              : r.severity === "review" || r.severity === "medium"
+                ? "amber"
+                : "muted") +
+            '">' +
+            priority[r.severity] +
+            "</td><td>" +
+            ([...new Set(r.checks.map((c) => "م" + c.id))].join("، ") || "—") +
+            '</td><td><button class="btn ghost">التفاصيل</button></td></tr>',
+        )
+        .join("")
+    : '<tr><td colspan="6" class="empty">لا توجد نتائج مطابقة.</td></tr>';
+  $("policyRows")
+    .querySelectorAll("tr[data-id]")
+    .forEach((tr) => {
+      tr.onclick = () => openPolicy(tr.dataset.id);
+      tr.onkeydown = (e) => {
+        if (e.key === "Enter") openPolicy(tr.dataset.id);
+      };
+    });
+}
+$("filter").oninput = rows;
+$("statusFilter").onchange = rows;
+
+function evidenceHTML(h, compact = false, vectorLabel = "LSA") {
+  return (
+    h
+      .map(
+        (d) =>
+          '<article class="evidence"><div class="evhead"><h3>المادة ' +
+          E(d.id) +
+          " · " +
+          E(d.title) +
+          '</h3><span class="score">score ' +
+          E(d.score) +
+          "</span></div><p>" +
+          E(compact ? d.match : d.children.join(" ")) +
+          '</p><div class="tagrow"><span class="tag ltr">' +
+          E(vectorLabel) +
+          " " +
+          E(d.sem) +
+          '</span><span class="tag ltr">BM25 ' +
+          E(d.lex) +
+          '</span><span class="tag ltr">Child ' +
+          E(d.child) +
+          '</span></div><a class="source" href="' +
+          E(d.url) +
+          '" target="_blank" rel="noopener">فتح المرجع الرسمي ↗</a></article>',
+      )
+      .join("") || '<p class="notice">لم يُسترجع مرجع مناسب من المجموعة الحالية.</p>'
+  );
+}
+function genBox(query, ids, scope) {
+  if (!generatedAvailable || !ids.length)
+    return '<div class="notice">النتيجة المحلية لا تستخدم LLM. يتطلب توليد RAG عبر Groq خادمًا محليًا مهيأ بالمفتاح والنموذج.</div>';
+  return (
+    '<div class="card stack"><h3>التفسير بمساعدة LLM</h3><p class="muted">سيرسل نص السؤال والمراجع المسترجعة إلى Groq؛ يقتصر الإرسال على النصوص غير الحساسة.</p><button class="btn" id="generate-' +
+    scope +
+    '">أوافق، توليد تفسير مسند</button><div id="generation-' +
+    scope +
+    '" class="llm-result"></div></div>'
+  );
+}
+function bindGen(query, ids, scope) {
+  const btn = $("generate-" + scope);
+  if (!btn) return;
+  btn.onclick = async () => {
+    btn.disabled = true;
+    $("generation-" + scope).textContent = "جاري التوليد…";
+    try {
+      const r = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, ids, consent: true }),
+      });
+      const o = await r.json();
+      if (!r.ok) throw Error(o.error);
+      $("generation-" + scope).textContent =
+        o.answer +
+        "\nالمواد المصرّح بها: " +
+        (o.citations.join("، ") || "لا توجد") +
+        "\nالموديل: " +
+        o.model +
+        " · مراجعة بشرية مطلوبة";
+    } catch (e) {
+      $("generation-" + scope).textContent = e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
+function refreshSamples() {
+  let prev = $("sample").value;
+  $("sample").innerHTML =
+    '<option value="">سياسة جديدة</option>' +
+    results
+      .map((r) => '<option value="' + E(r.id) + '">' + E(r.id) + " · " + E(r.title) + "</option>")
+      .join("");
+  $("sample").value = prev;
+}
+function clearAudit() {
+  current = null;
+  $("sample").value = "";
+  $("policyTitle").value = "";
+  $("policyText").value = "";
+  $("auditOutput").innerHTML =
+    '<div class="card empty">تظهر المقارنة والأدلة بعد تشغيل الفحص.</div>';
+  $("saveAudit").disabled = true;
+  page("audit");
+}
+$("newAudit").onclick = clearAudit;
+$("expandDataset").onclick = () => {
+  const seen = new Set(results.map((p) => p.id));
+  (DATA.variations || [])
+    .filter((p) => !seen.has(p.id))
+    .forEach((p) => results.push(eng.screen(p)));
+  overview();
+  $("expandDataset").textContent = "تم إضافة الحالات";
+  $("expandDataset").disabled = true;
+};
+function openPolicy(id) {
+  let r = results.find((x) => x.id === id);
+  if (!r) return;
+  $("sample").value = id;
+  $("policyTitle").value = r.title;
+  $("policyDept").value = r.dept;
+  $("policyText").value = r.text;
+  $("auditMode").value = r.trace.mode;
+  current = r;
+  renderAudit(r);
+  $("saveAudit").disabled = true;
+  page("audit");
+}
+$("sample").onchange = () => {
+  $("sample").value ? openPolicy($("sample").value) : clearAudit();
+};
+function renderAudit(r) {
+  $("auditOutput").innerHTML =
+    '<div class="card stack"><div class="sectionhead"><h2>نتيجة الفحص</h2>' +
+    flag(r.status) +
+    "</div><p>" +
+    E(r.explanation) +
+    '</p><div class="notice ' +
+    (r.status === "risk" ? "risknotice" : "") +
+    '">أولوية المراجعة: ' +
+    priority[r.severity] +
+    " · التقييم قائم على قواعد تشغيلية.</div>" +
+    r.checks
+      .map(
+        (c) =>
+          '<div class="ruleline"><div class="evhead"><b>' +
+          (c.clause ? "البند " + E(c.clause) + " · " : "") +
+          "المادة " +
+          E(c.id) +
+          "</b>" +
+          flag(c.violated ? "risk" : "pass") +
+          "</div><p>السياسة: " +
+          E(c.observed) +
+          " " +
+          E(c.unit) +
+          " · الحد " +
+          (c.operator === "max" ? "الأعلى" : "الأدنى") +
+          ": " +
+          E(c.limit) +
+          " " +
+          E(c.unit) +
+          "</p></div>",
+      )
+      .join("") +
+    (r.actions.length
+      ? "<div><h3>الإجراء التصحيحي المقترح</h3>" +
+        r.actions.map((a) => "<p>• " + E(a) + "</p>").join("") +
+        "</div>"
+      : "") +
+    '</div><div class="card"><div class="sectionhead"><h2>الأدلة المسترجعة</h2><small class="ltr">' +
+    E(r.trace.mode) +
+    " · " +
+    r.trace.ms.toFixed(2) +
+    " ms</small></div>" +
+    evidenceHTML(r.evidence) +
+    "</div>" +
+    genBox(
+      r.text,
+      r.evidence.map((d) => d.id),
+      "audit",
+    );
+  bindGen(
+    r.text,
+    r.evidence.map((d) => d.id),
+    "audit",
+  );
+}
+$("runAudit").onclick = () => {
+  const t = $("policyText").value.trim();
+  if (!t) {
+    $("policyText").focus();
+    return;
+  }
+  const old = $("sample").value;
+  current = eng.screen(
+    {
+      id: old || "CUSTOM-" + String(results.length + 1).padStart(2, "0"),
+      title: $("policyTitle").value.trim() || "سياسة مخصصة",
+      dept: $("policyDept").value,
+      text: t,
+    },
+    $("auditMode").value,
+  );
+  renderAudit(current);
+  $("saveAudit").disabled = false;
+};
+$("saveAudit").onclick = () => {
+  if (!current) return;
+  let i = results.findIndex((x) => x.id === current.id);
+  if (i >= 0) results[i] = current;
+  else results.push(current);
+  overview();
+  $("saveAudit").disabled = true;
+  page("overview");
+};
+
+function bench() {
+  let b = eng.benchmark();
+  const labels = {
+    naive: "TF-IDF · Cosine",
+    hybrid: "BM25 + LSA · RRF",
+    advanced: "Rewrite · Parent/Child · Rerank",
+  };
+  $("benchCards").innerHTML = b
+    .map(
+      (x) =>
+        '<div class="card method-card"><div class="method-label">' +
+        x.mode.toUpperCase() +
+        '</div><small class="ltr">' +
+        labels[x.mode] +
+        '</small><div class="metric">' +
+        (100 * x.hit3).toFixed(1) +
+        "%</div><small>Hit@3 · " +
+        Math.round(x.hit3 * x.positive) +
+        " / " +
+        x.positive +
+        '</small><div class="track" style="margin:10px 0"><span style="background:var(--teal);width:' +
+        100 * x.hit3 +
+        '%"></span></div><div class="metric-row"><span>Hit@1</span><b>' +
+        (100 * x.hit1).toFixed(1) +
+        '%</b></div><div class="metric-row"><span>MRR</span><b>' +
+        x.mrr.toFixed(3) +
+        '</b></div><div class="metric-row"><span>رفض خارج النطاق</span><b>' +
+        Math.round(x.abstain * x.unknown) +
+        "/" +
+        x.unknown +
+        '</b></div><div class="metric-row"><span>متوسط الزمن المحلي</span><b>' +
+        x.avgMs.toFixed(2) +
+        " ms</b></div></div>",
+    )
+    .join("");
+  $("benchDetails").innerHTML = b[0].details
+    .map(
+      (d, i) =>
+        "<tr><td>" +
+        E(d.q) +
+        "</td><td>" +
+        E(d.relevant.join(",") || "خارج النطاق") +
+        "</td>" +
+        b
+          .map(
+            (x) =>
+              '<td class="' +
+              (x.details[i].hit ? "teal" : "red") +
+              '">' +
+              E(x.details[i].ids.join(", ") || "—") +
+              "</td>",
+          )
+          .join("") +
+        "</tr>",
+    )
+    .join("");
+}
+$("rebench").onclick = bench;
+function query() {
+  let q = $("query").value.trim();
+  if (!q) return;
+  let mode = $("queryMode").value,
+    r = eng.retrieve(q, mode, Number($("topK").value));
+  let flow =
+    mode === "naive"
+      ? ["Query", "TF-IDF", "Cosine", "Evidence"]
+      : mode === "hybrid"
+        ? ["Query", "BM25 + LSA", "RRF", "Evidence"]
+        : ["Query", "Rewrite", "Child search", "Rerank", "Parent evidence"];
+  $("queryOutput").innerHTML =
+    '<div class="flow">' +
+    flow
+      .map((s, i) => "<span>" + s + "</span>" + (i < flow.length - 1 ? "<b>→</b>" : ""))
+      .join("") +
+    '</div><div class="notice">الاستعلام الفعلي: ' +
+    E(r.trace.expanded) +
+    "<br>النتائج: " +
+    r.hits.length +
+    " · " +
+    r.trace.ms.toFixed(2) +
+    " ms</div>" +
+    evidenceHTML(r.hits) +
+    genBox(
+      q,
+      r.hits.map((d) => d.id),
+      "query",
+    );
+  bindGen(
+    q,
+    r.hits.map((d) => d.id),
+    "query",
+  );
+}
+$("runQuery").onclick = query;
+
+function sources() {
+  let q = AEGIS.normalize($("sourceFilter").value);
+  $("sourceList").innerHTML = eng.docs
+    .filter((d) => AEGIS.normalize([d.id, d.title, d.group, ...d.children].join(" ")).includes(q))
+    .map(
+      (d) =>
+        '<div class="card"><div class="evhead"><h3>المادة ' +
+        E(d.id) +
+        " · " +
+        E(d.title) +
+        '</h3><span class="tag">' +
+        E(d.group) +
+        '</span></div><p style="margin:10px 0;font-size:13px">' +
+        E(d.children.join(" ")) +
+        '</p><a class="source" href="' +
+        E(d.url) +
+        '" target="_blank" rel="noopener">' +
+        E(d.source) +
+        " ↗</a></div>",
+    )
+    .join("");
+}
+$("sourceFilter").oninput = sources;
+
+$("export").onclick = () => {
+  const csv = (v) =>
+    '"' +
+    String(v ?? "")
+      .replace(/^[=+\-@]/, "'$&")
+      .replace(/"/g, '""') +
+    '"';
+  let rows = [
+    [
+      "ID",
+      "Department",
+      "Policy",
+      "Text",
+      "Screening",
+      "Priority",
+      "Cited articles",
+      "Finding",
+      "Corrective action",
+      "Method",
+    ],
+    ...results.map((r) => [
+      r.id,
+      r.dept,
+      r.title,
+      r.text,
+      names[r.status],
+      priority[r.severity],
+      r.checks.map((c) => c.id).join(";"),
+      r.explanation,
+      r.actions.join(";"),
+      r.trace.mode,
+    ]),
+  ];
+  let url = URL.createObjectURL(
+    new Blob(["\ufeff" + rows.map((r) => r.map(csv).join(",")).join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    }),
+  );
+  let a = document.createElement("a");
+  a.href = url;
+  a.download = "AEGIS_Audit_Report.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+if (location.protocol === "http:" || location.protocol === "https:")
+  fetch("/api/status")
+    .then((r) => r.json())
+    .then((x) => {
+      generatedAvailable = x.available;
+      $("llmstatus").textContent = x.available
+        ? "Groq: مهيأ · " + x.model
+        : "التوليد اللغوي: غير مهيأ";
+      $("neuralStatus").textContent = x.neural_dependencies
+        ? "المكتبات متوفرة. يتم تحميل النموذج وإنشاء الفهرس عند أول استرجاع عصبي."
+        : "يتطلب هذا المسار مكتبات requirements-rag.txt وإعادة تشغيل الخادم.";
+    })
+    .catch(() => {});
+
+async function postJSON(path, data) {
+  if (location.protocol === "file:")
+    throw Error("الخادم المحلي غير متصل. يمكن تشغيله بواسطة START_WINDOWS.bat.");
+  const r = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const o = await r.json();
+  if (!r.ok) throw Error(o.error || "تعذر الطلب");
+  return o;
+}
+
+function splitLocal(text) {
+  return text
+    .split(/\n\s*\n|(?<=[.؛؟!])\s+/)
+    .map((s) => ({ page: 1, text: s.trim() }))
+    .filter((x) => x.text.length >= 12);
+}
+$("policyFile").onchange = async () => {
+  const file = $("policyFile").files[0];
+  if (!file) return;
+  uploadedClauses = [];
+  $("clauseSelect").hidden = true;
+  $("scanDocument").hidden = true;
+  $("uploadStatus").textContent = "جاري قراءة المستند…";
+  try {
+    if (file.size > 8 * 1024 * 1024) throw Error("الحد الأقصى 8 MB.");
+    let doc;
+    if (file.name.toLowerCase().endsWith(".txt")) {
+      let text = await file.text();
+      doc = {
+        filename: file.name,
+        clauses: splitLocal(text.slice(0, 60000)),
+        truncated: text.length > 60000,
+      };
+    } else {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 8192)
+        binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      doc = await postJSON("/api/extract", { filename: file.name, content: btoa(binary) });
+    }
+    uploadedClauses = doc.clauses || [];
+    if (!uploadedClauses.length) throw Error("لا توجد فقرات نصية كافية.");
+    $("sample").value = "";
+    $("policyTitle").value = doc.filename;
+    $("clauseSelect").innerHTML = uploadedClauses
+      .map(
+        (c, i) =>
+          '<option value="' +
+          i +
+          '">صفحة ' +
+          E(c.page) +
+          " · " +
+          E(c.text.slice(0, 65)) +
+          "</option>",
+      )
+      .join("");
+    $("clauseSelect").hidden = false;
+    $("scanDocument").hidden = false;
+    $("policyText").value = uploadedClauses[0].text;
+    $("uploadStatus").textContent =
+      "تم استخراج " +
+      uploadedClauses.length +
+      " مقطع. النصوص متاحة للمراجعة والفحص." +
+      (doc.truncated ? " تم اختصار أطول من الحد." : "");
+  } catch (e) {
+    $("uploadStatus").textContent = e.message;
+  }
+};
+$("clauseSelect").onchange = () => {
+  let c = uploadedClauses[Number($("clauseSelect").value)];
+  if (c) $("policyText").value = c.text;
+};
+$("scanDocument").onclick = () => {
+  if (!uploadedClauses.length) return;
+  const cap = Math.min(30, uploadedClauses.length),
+    batch = Date.now().toString(36),
+    method = $("auditMode").value;
+  uploadedClauses
+    .slice(0, cap)
+    .forEach((c, i) =>
+      results.push(
+        eng.screen(
+          {
+            id: "DOC-" + batch + "-" + (i + 1),
+            title: ($("policyTitle").value || "مستند") + " · صفحة " + c.page + " / " + (i + 1),
+            dept: $("policyDept").value,
+            text: c.text,
+          },
+          method,
+        ),
+      ),
+    );
+  overview();
+  $("uploadStatus").textContent =
+    "أضيفت " +
+    cap +
+    " نتائج أولية للسجل." +
+    (uploadedClauses.length > cap
+      ? " تم فحص أول 30 مقطعًا؛ المقاطع المتبقية خارج نطاق الفحص التلقائي."
+      : "");
+  page("overview");
+};
+
+$("runNeural").onclick = async () => {
+  let q = $("query").value.trim();
+  if (!q) return;
+  $("runNeural").disabled = true;
+  $("neuralOutput").textContent = "جاري تحميل النموذج أو الاسترجاع…";
+  try {
+    let r = await postJSON("/api/retrieve", {
+      query: q,
+      mode: $("queryMode").value,
+      k: Number($("topK").value),
+    });
+    $("neuralOutput").innerHTML =
+      '<div class="notice">' +
+      E(r.trace.backend) +
+      " · " +
+      E(r.trace.mode) +
+      " · " +
+      E(r.trace.ms) +
+      " ms<br>" +
+      E(r.trace.expanded) +
+      "</div>" +
+      evidenceHTML(r.hits, false, "Dense") +
+      genBox(
+        q,
+        r.hits.map((h) => h.id),
+        "neural",
+      );
+    bindGen(
+      q,
+      r.hits.map((h) => h.id),
+      "neural",
+    );
+  } catch (e) {
+    $("neuralOutput").textContent = e.message;
+  } finally {
+    $("runNeural").disabled = false;
+  }
+};
+$("runNeuralBench").onclick = async () => {
+  $("runNeuralBench").disabled = true;
+  $("neuralOutput").textContent = "جاري تشغيل طرق الاسترجاع الثلاث على مجموعة الاختبار…";
+  try {
+    let r = await postJSON("/api/benchmark", {});
+    $("neuralOutput").innerHTML =
+      '<div class="notice">' +
+      E(r.backend) +
+      ' · تقييم الاسترجاع فقط، وليس الدقة القانونية.</div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Hit@1</th><th>Hit@3</th><th>MRR</th><th>Out-of-scope</th></tr></thead><tbody>' +
+      r.metrics
+        .map(
+          (m) =>
+            "<tr><td>" +
+            E(m.method) +
+            "</td><td>" +
+            (100 * m["Hit@1"]).toFixed(1) +
+            "%</td><td>" +
+            (100 * m["Hit@3"]).toFixed(1) +
+            "%</td><td>" +
+            m.MRR.toFixed(3) +
+            "</td><td>" +
+            E(m["Out-of-scope abstention"]) +
+            "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table></div>";
+  } catch (e) {
+    $("neuralOutput").textContent = e.message;
+  } finally {
+    $("runNeuralBench").disabled = false;
+  }
+};
+
+overview();
+bench();
+sources();
+
+    </script>
+  </body>
+</html>

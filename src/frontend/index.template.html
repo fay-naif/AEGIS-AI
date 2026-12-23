@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AEGIS AI | Compliance Intelligence</title>
+    <style>
+      /*__STYLES__*/
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">A</div>
+          <div><b>AEGIS AI</b><small>COMPLIANCE &amp; RISK</small></div>
+        </div>
+        <nav>
+          <button class="nav active" data-page="overview"><em>▦</em> مركز الرقابة</button
+          ><button class="nav" data-page="audit"><em>◎</em> فحص السياسات</button
+          ><button class="nav" data-page="lab"><em>⌕</em> محرك الاسترجاع</button
+          ><button class="nav" data-page="sources"><em>▤</em> المراجع النظامية</button>
+        </nav>
+        <div class="side-bottom">
+          <span class="status-dot"></span>المحرك المحلي جاهز<br /><span id="llmstatus" class="muted"
+            >التوليد اللغوي: غير متصل</span
+          >
+          <div class="divider"></div>
+          <span class="muted">إعداد: في نايف<br />فضاء أجاء · مسار الذكاء الاصطناعي</span>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="top">
+          <div class="context">
+            مساحة عمل الامتثال <span class="muted"> / </span> المملكة العربية السعودية
+          </div>
+          <div class="top-actions">
+            <span class="workspace-label">بيانات افتراضية</span
+            ><button class="btn ghost" id="export">تصدير تقرير CSV</button>
+          </div>
+        </header>
+        <section id="overview" class="page active">
+          <div class="hero">
+            <div>
+              <h1>مركز الرقابة والامتثال</h1>
+              <p>متابعة فحص السياسات الداخلية وتحديد أولويات المراجعة.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn primary" id="newAudit">+ فحص سياسة جديدة</button
+              ><button class="btn" id="expandDataset">إضافة 20 حالة افتراضية</button>
+            </div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+          <div class="grid2">
+            <div class="card">
+              <div class="sectionhead"><h2>حالة السياسات</h2></div>
+              <div id="ring" class="ringrow"></div>
+            </div>
+            <div class="card">
+              <div class="sectionhead"><h2>المخاطر حسب الإدارة</h2></div>
+              <div id="departments" class="barlist"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="sectionhead">
+              <h2>سجل فحص السياسات</h2>
+              <div class="controls">
+                <input
+                  class="search"
+                  id="filter"
+                  type="text"
+                  placeholder="بحث في السياسات"
+                  aria-label="بحث"
+                /><select id="statusFilter" aria-label="تصفية الحالة">
+                  <option value="all">كل الحالات</option>
+                  <option value="risk">تعارض محتمل</option>
+                  <option value="review">يحتاج مراجعة</option>
+                  <option value="pass">لا تعارض في الفحص</option>
+                </select>
+              </div>
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>السياسة</th>
+                    <th>الإدارة</th>
+                    <th>نتيجة الفحص</th>
+                    <th>أولوية المراجعة</th>
+                    <th>المرجع</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="policyRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="audit" class="page">
+          <div class="page-title">
+            <h1>فحص السياسات</h1>
+            <p>أدخل نص سياسة لتشغيل الاسترجاع والتحقق من الشروط المدعومة آليًا.</p>
+          </div>
+          <div class="audit-layout">
+            <div class="card stack">
+              <h2>السياسة الداخلية</h2>
+              <div class="field">
+                <label for="sample">تحميل سياسة للتجربة</label
+                ><select id="sample">
+                  <option value="">سياسة جديدة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="policyTitle">اسم السياسة</label
+                ><input id="policyTitle" type="text" placeholder="مثال: الإجازات السنوية" />
+              </div>
+              <div class="field">
+                <label for="policyDept">الإدارة</label
+                ><select id="policyDept">
+                  <option>الموارد البشرية</option>
+                  <option>المالية</option>
+                  <option>العمليات</option>
+                  <option>تقنية المعلومات</option>
+                  <option>أخرى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="policyFile">رفع مستند داخلي (PDF / TXT)</label
+                ><input type="file" id="policyFile" accept=".pdf,.txt" />
+                <div class="notice" id="uploadStatus">
+                  PDF يحتاج الخادم المحلي؛ TXT يعمل دون خادم. لا تُرسل البيانات الحساسة إلى Groq.
+                </div>
+                <select id="clauseSelect" aria-label="فقرة المستند" hidden></select
+                ><button class="btn" id="scanDocument" hidden>فحص المقاطع وإضافتها للسجل</button>
+              </div>
+              <div class="field">
+                <label for="policyText">نص السياسة</label
+                ><textarea
+                  id="policyText"
+                  placeholder="الإجازة السنوية 14 يوم لجميع الموظفين في أول 5 سنوات."
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="auditMode">طريقة الاسترجاع</label
+                ><select id="auditMode">
+                  <option value="advanced">Advanced RAG retrieval</option>
+                  <option value="hybrid">Hybrid retrieval</option>
+                  <option value="naive">Naive retrieval</option>
+                </select>
+              </div>
+              <div class="controls">
+                <button class="btn primary" id="runAudit">تشغيل الفحص</button
+                ><button class="btn" id="saveAudit" disabled>إضافة للسجل</button>
+              </div>
+              <p class="notice">
+                الفحص المحلي يستخدم قواعد رقمية محدودة. الحالات غير المؤكدة تحول للمراجعة البشرية.
+              </p>
+            </div>
+            <div id="auditOutput" class="stack">
+              <div class="card empty">تظهر المقارنة والأدلة بعد تشغيل الفحص.</div>
+            </div>
+          </div>
+        </section>
+        <section id="lab" class="page">
+          <div class="page-title">
+            <h1>محرك الاسترجاع</h1>
+            <p>ثلاثة مسارات على مجموعة المراجع نفسها؛ قياس حقيقي على أسئلة معلّمة يدويًا.</p>
+          </div>
+          <div class="card" style="margin-bottom: 15px">
+            <div class="sectionhead">
+              <h2>مقارنة تقنيات الاسترجاع</h2>
+              <button class="btn" id="rebench">إعادة الاختبار</button>
+            </div>
+            <div id="benchCards" class="methods"></div>
+            <div class="notice" style="margin-top: 12px">
+              Hit@1 / Hit@3: العثور على المادة المستهدفة في أول نتيجة أو أول ثلاث نتائج. MRR: متوسط
+              مقلوب رتبة المرجع الصحيح. النتائج تقيس الاسترجاع فقط، وليست دقة قانونية أو دقة توليد.
+            </div>
+            <details style="margin-top: 10px">
+              <summary>عرض أسئلة الاختبار والنتائج</summary>
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>السؤال</th>
+                      <th>المادة المتوقعة</th>
+                      <th>Naive</th>
+                      <th>Hybrid</th>
+                      <th>Advanced</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchDetails"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <div class="card stack">
+            <h2>استعلام المراجع</h2>
+            <div class="field">
+              <label for="query">سؤال أو نص سياسة</label
+              ><textarea id="query">كم لازم الشركة تدفع عن الأوفر تايم؟</textarea>
+            </div>
+            <div class="controls">
+              <select id="queryMode" aria-label="الطريقة">
+                <option value="advanced">Advanced</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="naive">Naive</option></select
+              ><select id="topK" aria-label="عدد النتائج">
+                <option value="3">Top 3</option>
+                <option value="5">Top 5</option>
+                <option value="1">Top 1</option></select
+              ><button class="btn primary" id="runQuery">استرجاع الأدلة</button>
+            </div>
+            <div id="queryOutput"></div>
+          </div>
+          <div class="card stack" style="margin-top: 15px">
+            <div class="sectionhead">
+              <h2>المسار العصبي · Neural RAG</h2>
+              <span class="pill ltr">MiniLM + ChromaDB</span>
+            </div>
+            <p class="notice" id="neuralStatus">
+              يتطلب تشغيل الخادم المحلي وتثبيت requirements-rag.txt؛ تحميل النموذج أول مرة يحتاج
+              اتصالاً.
+            </p>
+            <div class="controls">
+              <button class="btn primary" id="runNeural">استرجاع عصبي بالسؤال الحالي</button
+              ><button class="btn" id="runNeuralBench">تقييم الطرق العصبية</button>
+            </div>
+            <div id="neuralOutput"></div>
+          </div>
+        </section>
+        <section id="sources" class="page">
+          <div class="page-title">
+            <h1>المراجع النظامية</h1>
+            <p>
+              مختارات مبنية على صفحات وزارة الموارد البشرية وهيئة الخبراء. آخر تحقق: 23 ديسمبر 2026.
+            </p>
+          </div>
+          <div class="card" style="margin-bottom: 14px">
+            <div class="sectionhead">
+              <h2>فهرس المواد المرجعية</h2>
+              <input
+                class="search"
+                id="sourceFilter"
+                type="text"
+                placeholder="ابحث عن المادة أو الموضوع"
+              />
+            </div>
+            <p class="notice">
+              هذه ملخصات موجزة غير حرفية لـ 21 مادة مختارة، وليست النص النظامي الكامل. يُرجع إلى
+              المصدر الرسمي للتحقق من النص والاستثناءات واللائحة.
+            </p>
+          </div>
+          <div id="sourceList" class="source-list"></div>
+        </section>
+        <footer class="footer">
+          AEGIS AI · نموذج تطبيقي للتدقيق الأولي، لا يصدر حكمًا قانونيًا أو اعتماد امتثال. البيانات
+          الداخلية افتراضية.
+        </footer>
+      </main>
+    </div>
+    <script>
+      /*__DATA__*/
+    </script>
+    <script>
+      /*__ENGINE__*/
+    </script>
+    <script>
+      /*__UI__*/
+    </script>
+  </body>
+</html>

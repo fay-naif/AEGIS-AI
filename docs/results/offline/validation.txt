@@ -1,0 +1,140 @@
+CELL 2
+Configured mode: Local LSA + BM25 (non-neural)
+CELL 4
+References: 21 | Synthetic policies: 35 | Test questions: 28
+   id  ...                                                url
+0  53  ...  https://laws.boe.gov.sa/BoeLaws/Laws/SearchDet...
+1  51  ...  https://laws.boe.gov.sa/BoeLaws/Laws/SearchDet...
+2  84  ...               https://www.hrsd.gov.sa/علاقات-العمل
+3  85  ...               https://www.hrsd.gov.sa/علاقات-العمل
+4  88  ...               https://www.hrsd.gov.sa/علاقات-العمل
+5  90  ...          https://www.hrsd.gov.sa/شروط-العمل-وظروفه
+6  92  ...          https://www.hrsd.gov.sa/شروط-العمل-وظروفه
+7  93  ...          https://www.hrsd.gov.sa/شروط-العمل-وظروفه
+
+[8 rows x 4 columns]
+CELL 6
+Normalization: اجازه سنويه 21 يوما
+Tokens: ['يوم', 'اجازه', 'سنويه']
+CELL 8
+CELL 10
+CELL 12
+Active backend: LSA + NumPy (offline)
+Parent records: 21 | Child records: 35
+Embedding dimensions: 15
+First vector preview: [ 0.41060597  0.08307741 -0.04606536  0.68247551  0.25476408  0.34349332
+  0.00766808 -0.12088111]
+CELL 14
+
+ NAIVE | LSA + NumPy (offline) | 1.301 ms
+Query: كم يوم عطلة سنوية للموظف؟
+    id  ...                                              match
+0  109  ...  الإجازة السنوية | لا يستعاض عنها نقداً أثناء ا...
+1  104  ...  الراحة الأسبوعية | راحة أسبوعية مدفوعة لمدة مت...
+2   85  ...  مكافأة الاستقالة | ثلثان بعد خمس وقبل عشر سنوا...
+
+[3 rows x 6 columns]
+
+ HYBRID | LSA + NumPy (offline) | 2.018 ms
+Query: كم يوم عطلة سنوية للموظف؟
+    id  ...                                              match
+0  109  ...  الإجازة السنوية | لا يستعاض عنها نقداً أثناء ا...
+1  104  ...  الراحة الأسبوعية | راحة أسبوعية مدفوعة لمدة مت...
+2   85  ...  مكافأة الاستقالة | ثلثان بعد خمس وقبل عشر سنوا...
+
+[3 rows x 6 columns]
+
+ ADVANCED | LSA + NumPy (offline) | 1.597 ms
+Query: كم يوم عطلة سنوية للموظف؟ الإجازة السنوية إجازة سنوية إجازات سنوية
+    id  ...                                              match
+0  109  ...  الإجازة السنوية | لا يستعاض عنها نقداً أثناء ا...
+1  104  ...  الراحة الأسبوعية | راحة أسبوعية مدفوعة لمدة مت...
+2  110  ...  تأجيل الإجازة السنوية | التأجيل للسنة التالية ...
+
+[3 rows x 6 columns]
+CELL 16
+     method     Hit@1     Hit@3       MRR Out-of-scope abstention   mean_ms
+0     naive  0.807692  0.884615  0.846154                     2/2  1.151036
+1    hybrid  0.692308  0.846154  0.769231                     2/2  1.205929
+2  advanced  0.730769  0.884615  0.807692                     2/2  1.239143
+   method  ... correct
+0   naive  ...    True
+1   naive  ...    True
+2   naive  ...    True
+3   naive  ...    True
+4   naive  ...    True
+5   naive  ...    True
+6   naive  ...   False
+7   naive  ...    True
+8   naive  ...    True
+9   naive  ...   False
+10  naive  ...    True
+11  naive  ...    True
+
+[12 rows x 5 columns]
+CELL 18
+        id  ...                                           action
+0    HR-01  ...              مراجعة رصيد الإجازة وفق مدة الخدمة.
+1    HR-02  ...
+2    OP-01  ...                  مراجعة جدول العمل والاستثناءات.
+3    OP-02  ...
+4   PAY-01  ...                         مراجعة دورية صرف الأجور.
+5   PAY-02  ...                     مراجعة طريقة احتساب الإضافي.
+6   PAY-03  ...                            مراجعة استقطاع القرض.
+7   PAY-04  ...
+8    OP-03  ...  مراجعة توزيع الاستراحات.; مراجعة مدة الاستراحة.
+9    OP-04  ...
+10   HR-03  ...                             مراجعة فترة التجربة.
+11  FIN-01  ...                        مراجعة مهلة تصفية الحقوق.
+12   HR-04  ...
+13   OP-05  ...
+14   IT-01  ...
+15  VAR-01  ...              مراجعة رصيد الإجازة وفق مدة الخدمة.
+16  VAR-02  ...              مراجعة رصيد الإجازة وفق مدة الخدمة.
+17  VAR-03  ...
+18  VAR-04  ...
+19  VAR-05  ...
+20  VAR-06  ...                         مراجعة دورية صرف الأجور.
+21  VAR-07  ...                         مراجعة دورية صرف الأجور.
+22  VAR-08  ...
+23  VAR-09  ...
+24  VAR-10  ...                  مراجعة جدول العمل والاستثناءات.
+25  VAR-11  ...                  مراجعة جدول العمل والاستثناءات.
+26  VAR-12  ...
+27  VAR-13  ...
+28  VAR-14  ...                             مراجعة فترة التجربة.
+29  VAR-15  ...
+30  VAR-16  ...
+31  VAR-17  ...                            مراجعة استقطاع القرض.
+32  VAR-18  ...                         مراجعة الراحة الأسبوعية.
+33  VAR-19  ...
+34  VAR-20  ...
+
+[35 rows x 6 columns]
+Status counts:
+status
+risk      17
+pass      16
+review     2
+Name: count, dtype: int64
+CELL 20
+   page                                               text
+0     1  الإجازة السنوية 14 يوم لجميع الموظفين في أول 5...
+1     1                    يتم صرف الراتب الشهري كل 2 شهر.
+CELL 22
+Optional file ingestion disabled. Sample ingestion completed.
+CELL 24
+Groq configured: False
+CELL 26
+Retrieved articles: ['109', '117', '110']
+    id  ...                                        url
+0  109  ...  https://www.hrsd.gov.sa/شروط-العمل-وظروفه
+1  117  ...  https://www.hrsd.gov.sa/شروط-العمل-وظروفه
+2  110  ...  https://www.hrsd.gov.sa/شروط-العمل-وظروفه
+
+[3 rows x 4 columns]
+Remote generation disabled or not configured. Local screening completed.
+CELL 28
+PASS — ungrounded citation rejected.
+PASS — data, evaluation, source integrity and schema checks.
+ALL CELLS PASSED

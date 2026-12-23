@@ -1,0 +1,11 @@
+* text=auto
+*.bat text eol=crlf
+*.py text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+
+*.mp4 binary
+*.gif binary
+dist/*.html linguist-generated=true
+data/processed/*.json linguist-generated=true

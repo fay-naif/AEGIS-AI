@@ -1,0 +1,48 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aegis-ai@0.1.0 test
+> node tests/test_engine.js && node tests/test_ui.js
+
+PASS: 15 sample statuses, 4 custom cases, evidence integrity, 3 evaluation methods.
+[
+  {
+    "mode": "naive",
+    "hit1": 0.4230769230769231,
+    "hit3": 0.4230769230769231,
+    "mrr": 0.4230769230769231,
+    "abstain": 1,
+    "avgMs": 1.3052857142857142,
+    "positive": 26,
+    "unknown": 2
+  },
+  {
+    "mode": "hybrid",
+    "hit1": 0.6923076923076923,
+    "hit3": 0.8461538461538461,
+    "mrr": 0.7564102564102563,
+    "abstain": 1,
+    "avgMs": 1.2852857142857144,
+    "positive": 26,
+    "unknown": 2
+  },
+  {
+    "mode": "advanced",
+    "hit1": 0.8846153846153846,
+    "hit3": 0.9230769230769231,
+    "mrr": 0.9038461538461539,
+    "abstain": 1,
+    "avgMs": 1.712464285714286,
+    "positive": 26,
+    "unknown": 2
+  }
+]
+PASS: clause-level value binding and conservative multi-topic handling.
+PASS: expanded dataset; UI initialization, computed dashboard, custom policy check, save to table, query, sources. Visual browser not available.
+........127.0.0.1 - - [23/Dec/2026 16:47:22] "GET / HTTP/1.1" 200 -
+.127.0.0.1 - - [23/Dec/2026 16:47:22] "POST /api/generate HTTP/1.1" 503 -
+.127.0.0.1 - - [23/Dec/2026 16:47:22] "GET /api/status HTTP/1.1" 200 -
+...........
+----------------------------------------------------------------------
+Ran 21 tests in 3.298s
+
+OK

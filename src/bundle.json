@@ -1,0 +1,22 @@
+{
+  "core": [
+    "text.js",
+    "retrieval.js",
+    "screening.js",
+    "evaluation.js",
+    "engine.js"
+  ],
+  "frontend": [
+    "modules/state.js",
+    "modules/dashboard.js",
+    "modules/evidence.js",
+    "modules/audit.js",
+    "modules/search.js",
+    "modules/references.js",
+    "modules/export.js",
+    "modules/api.js",
+    "modules/documents.js",
+    "modules/neural.js",
+    "app.js"
+  ]
+}
